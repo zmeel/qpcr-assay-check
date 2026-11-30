@@ -11,6 +11,17 @@ a release's, that installation is the release, unchanged, wherever it runs.
 
 ## [Unreleased]
 
+### Changed
+- **The report for assays with long oligos** (S. aureus, 2026-11-30).
+  - **Variant tables:** the whole-fragment alignments get a smaller print font when the three
+    sites together exceed 72 bases (never below 5.4 pt). At 26 + 31 + 32 nt the tables were
+    wider than A4, so the browser printed the whole record about 10% smaller.
+  - **Status table columns:** in print, Scope and Result keep 16% of the width each and the
+    figure column 26%.
+- **Cuts at max_sites_per_query make one line per tier:** the count goes with the oligo,
+  e.g. "Only the strongest alignments checked for Martineau2 (2,547) and Martineau (4,000)",
+  instead of one sign-off line per oligo.
+
 ## [2.3.0] - 2026-11-27
 
 The off-target search tiers and the report after the advisor's two reviews of 2026-11-20

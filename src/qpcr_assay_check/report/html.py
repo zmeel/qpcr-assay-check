@@ -569,6 +569,23 @@ def _amplicon_line(spec: Any, f: Any) -> str:
     return text
 
 
+ALN_CHARS_FULL = 72  # forward + probe + reverse bases that fit A4 at 6.5 pt (influenza A: 69)
+
+
+def alignment_pt(fragments: list[Any]) -> float | None:
+    """The print size of the whole-fragment alignments when the three sites are too long for
+    A4 at 6.5 pt, else None (S. aureus, 2026-11-30: 26 + 31 + 32 nt made the table wider than
+    the page, so the browser printed the whole record about 10% smaller). Never below 5.4 pt."""
+    longest = {
+        role: max((len(getattr(f, role).s_aln) for f in fragments), default=0)
+        for role in ("forward", "probe", "reverse")
+    }
+    chars = sum(longest.values())
+    if chars <= ALN_CHARS_FULL:
+        return None
+    return max(5.4, round(6.5 * ALN_CHARS_FULL / chars, 1))
+
+
 def _variant_blast(result: RunResult) -> dict[str, int] | None:
     """The variant search's own BLAST, for the Methods (Part C review, 2026-11-27): with
     ``variants.source: blast_partitioned`` records longer than ``direct_scan_max_length`` are
@@ -802,6 +819,7 @@ def render_report(result: RunResult, cfg: Config) -> str:
         blast_sent=blast_split(spec.parameters.get("blast") or {})[0] if spec else [],
         blast_tool=blast_split(spec.parameters.get("blast") or {})[1] if spec else [],
         variant_blast=_variant_blast(result),
+        aln_pt=alignment_pt(vs.fragments) if vs and vs.fragments else None,
         scan_off=bool(spec) and NO_SCAN_LIMITATION in spec.limitations,
         no_scan_limitation=NO_SCAN_LIMITATION,
         other_limitations=[

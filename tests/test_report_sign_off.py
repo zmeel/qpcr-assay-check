@@ -117,9 +117,9 @@ def test_cut_lists_and_saturated_hit_lists_carry_the_short_wording():
     short = {(f.tier, f.short, f.about) for f in found if f.short}
     assert (
         "background",
-        "Only the 2,000 strongest alignments checked for {about} "
+        "Only the strongest alignments checked for {about} "
         "(max_sites_per_query); weaker ones not assessed",
-        "P",
+        "P (2,000)",
     ) in short
     assert (
         "exclusivity",

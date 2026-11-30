@@ -187,10 +187,12 @@ def build_findings(
                         "(max_sites_per_query)."
                     ),
                     topic="search",
-                    short=f"Only the {c.sites_assessed:,} strongest alignments checked for "
-                    "{about} (max_sites_per_query); weaker ones not assessed",
+                    # the count goes with the oligo, so that the cuts of one tier make one line
+                    # (S. aureus, 2026-11-30: four sign-off lines that differed only by it)
+                    short="Only the strongest alignments checked for {about} "
+                    "(max_sites_per_query); weaker ones not assessed",
                     tier=c.tier,
-                    about=c.query,
+                    about=f"{c.query} ({c.sites_assessed:,})",
                 )
             )
     if n_fetch_failed:

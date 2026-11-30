@@ -179,6 +179,10 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   pre { font-size: 6.6pt; padding: .4rem .6rem; }
   .part-c pre { column-count: 2; column-gap: 1.2rem; }
   table.summary th[scope=row] { min-width: 0; }
+  /* the sign-off's Scope and Result columns keep room (S. aureus, 2026-11-30: squeezed to one
+     word a line by the figure column and long status reasons) */
+  table.summary td.glance { width: 26%; }
+  table.summary td:nth-child(2), table.summary td:nth-child(3) { min-width: 16%; width: 16%; }
   pre.aln.compact, .seq { font-size: 7.6pt; }
   td.org { min-width: 0; }
   /* nothing is cut off at the page edge: tables wrap instead of scrolling (report review
@@ -188,6 +192,9 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   td.num, .nowrap, td.aln-cell, table.frag th .seq { white-space: normal; }
   table.frag td.aln-cell { min-width: 0; }
   table.frag, table.frag pre.aln.compact, table.frag .seq { font-size: 6.5pt; letter-spacing: 0; }
+  /* longer oligos: smaller alignments, so the table fits A4 and the record prints at full size
+     (S. aureus, 2026-11-30: 26 + 31 + 32 nt made the table 80 px too wide) */
+  table.frag pre.aln.compact, table.frag .seq { font-size: var(--aln-pt, 6.5pt); }
   pre.aln { font-size: 6.6pt; }
   td { overflow-wrap: anywhere; } th { overflow-wrap: normal; }
 }
@@ -289,7 +296,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 {% set n_att = fv.attention | length + (fv.attention_grouped | sum(attribute='n')) %}{% set rec_att = (fv.attention | sum(attribute='0.count')) + (fv.attention_grouped | sum(attribute='records')) %}
 <h3>Needs attention: {{ '{:,}'.format(n_att) }} combination{{ '' if n_att == 1 else 's' }}, {{ '{:,}'.format(rec_att) }} record{{ '' if rec_att == 1 else 's' }} ({{ pct(100.0 * rec_att / fv.total) if fv.total else '–' }}){% if fv.attention | length < n_att %}; {{ fv.attention | length }} listed in Part B{% endif %}{% if fv.attention | length > attention_shown %}, the first {{ attention_shown }} here{% endif %}</h3>
 {% if fv.attention %}
-<div class="scroll"><table class="frag">{{ head }}<tbody>
+<div class="scroll"><table class="frag"{% if aln_pt %} style="--aln-pt: {{ aln_pt }}pt"{% endif %}>{{ head }}<tbody>
 {{ frag_rows(fv.attention[:attention_shown]) }}
 </tbody></table></div>
 {% else %}<p>None: every combination of the three sites is detectable.</p>{% endif %}
@@ -448,7 +455,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 {% set n_att = fv.attention | length + (fv.attention_grouped | sum(attribute='n')) %}<h4>Needs attention ({{ '{:,}'.format(n_att) }} combination{{ '' if n_att == 1 else 's' }}, {{ fv.attention | length }} listed)</h4>
 {% set na = fv.rule %}{% if na %}<p class="meta">Listed: the {{ na.top_per_outcome }} most frequent combinations of each outcome, and any other in at least {{ na.min_records }} records and at or above {{ '%g' % na.min_percent }}% of the {{ '{:,}'.format(fv.total) }} records with all three sites (likely failure: {{ '%g' % na.likely_failure_min_percent }}%), at most {{ na.max_rows }} rows (<code>report.needs_attention</code>, Part C). The rest are counted per outcome below; every combination is in the workbook, sheet "Fragment variants", column "Listed in the report".</p>{% endif %}
 {% if fv.attention %}
-<div class="scroll"><table class="frag">{{ head }}<tbody>
+<div class="scroll"><table class="frag"{% if aln_pt %} style="--aln-pt: {{ aln_pt }}pt"{% endif %}>{{ head }}<tbody>
 {{ frag_rows(fv.attention) }}
 {% for g in fv.attention_grouped %}
   <tr class="group"><td>{{ outcome_chip(g.outcome) }}</td><td colspan="{{ 7 if cov else 6 }}"><strong>{{ '{:,}'.format(g.n) }} further combination{{ '' if g.n == 1 else 's' }}, not listed</strong>{% if g.over_cap %} ({{ g.over_cap }} of them at or above the bar but beyond the {{ fv.rule.max_rows }}-row cap){% endif %}: {{ '{:,}'.format(g.records) }} records ({{ pct(100.0 * g.records / fv.total) }}); the largest {{ '{:,}'.format(g.largest) }} record{{ '' if g.largest == 1 else 's' }} ({{ pct(100.0 * g.largest / fv.total) }}).{% if g.fail_by_role %} Where they fail (records whose site is not detectable; one record can count twice): {% for role, n in g.fail_by_role.items() %}{{ role }} {{ '{:,}'.format(n) }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %} Types {{ types(g.kinds, 0) }}{% if g.n_kinds > 3 %} and {{ g.n_kinds - 3 }} more{% endif %}. Every combination: workbook, sheet "Fragment variants".{{ hidden_line(fv.hidden.get(g.outcome)) }}</td></tr>
@@ -456,7 +463,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 </tbody></table></div>
 {% else %}<p>None: every combination is detectable.</p>{% endif %}
 {% set n_det = fv.detectable_top | length + fv.detectable_rest %}<h4>Detectable ({{ n_det }} combination{{ '' if n_det == 1 else 's' }})</h4>
-<div class="scroll"><table class="frag">{{ head }}<tbody>
+<div class="scroll"><table class="frag"{% if aln_pt %} style="--aln-pt: {{ aln_pt }}pt"{% endif %}>{{ head }}<tbody>
 {{ frag_rows(fv.detectable_top) }}
 {% if fv.detectable_rest %}
   <tr class="group"><td>{{ outcome_chip('detectable') }}</td><td colspan="{{ 7 if cov else 6 }}"><strong>{{ '{:,}'.format(fv.detectable_rest) }} other detectable combination(s)</strong>, all sites perfect or tolerated: {{ '{:,}'.format(fv.detectable_rest_records) }} records ({{ pct(100.0 * fv.detectable_rest_records / fv.total) }}); types {{ types(fv.detectable_rest_types, 0) }}. All combinations are in the workbook (sheet "Fragment variants").{{ hidden_line(fv.hidden.get('detectable')) }}</td></tr>

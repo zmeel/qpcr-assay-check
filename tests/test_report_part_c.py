@@ -138,3 +138,41 @@ def test_counts_in_the_year_texts_have_thousands_separators():
     tpl = (files("qpcr_assay_check.report") / "templates" / "report.html.j2").read_text()
     for count in ("w.n", "w.detectable", "ca.earlier.with_region", "dp.genomes", "n_all"):
         assert "{{ " + count + " | n }}" in tpl and "{{ " + count + " }}" not in tpl
+
+
+def test_long_oligos_get_smaller_alignments_so_the_table_fits_a4():
+    # S. aureus, 2026-11-30: 26 + 31 + 32 nt made the variant table 80 px wider than A4
+    from types import SimpleNamespace as NS
+
+    from qpcr_assay_check.report.html import alignment_pt
+
+    def frag(f, p, r):
+        return NS(forward=NS(s_aln="A" * f), probe=NS(s_aln="A" * p), reverse=NS(s_aln="A" * r))
+
+    assert alignment_pt([frag(23, 22, 24)]) is None  # influenza A: 6.5 pt
+    assert alignment_pt([frag(26, 31, 32)]) == 5.4  # never below 5.4 pt
+    assert alignment_pt([frag(24, 26, 26)]) == 6.2
+
+
+def test_cuts_of_one_tier_make_one_sign_off_line(tmp_path):
+    from qpcr_assay_check.report.html import decision_lines
+    from qpcr_assay_check.specificity.findings import build_findings
+    from qpcr_assay_check.specificity.models import TierCount
+
+    cfg = load_config()
+    counts = [TierCount(tier="exclusivity", query=q, blast_hits=5000, hsps_relevant=9000,
+                        sites_assessed=n, truncated=True)
+              for q, n in (("Martineau2", 2547), ("Martineau", 4000))]  # fmt: skip
+    found = build_findings(
+        sites=[], amplicons=[], site_by_id={}, counts=counts, saturated=[],
+        off_tiers_seen=["exclusivity"], intended_target={}, target_searched=False,
+        n_primer_only=0, n_fetch_failed=0, amplicons_truncated=set(), rules=cfg.specificity,
+    )  # fmt: skip
+    result = run_report_result(tmp_path)
+    spec = result.specificity.model_copy(update={"findings": found})
+    lines = [t for sev, t in decision_lines(result.model_copy(update={"specificity": spec}), [])
+             if "strongest" in t]  # fmt: skip
+    assert lines == [
+        "Specificity, Clinical organism list: Only the strongest alignments checked for "
+        "Martineau2 (2,547) and Martineau (4,000) (max_sites_per_query); weaker ones not assessed"
+    ]
