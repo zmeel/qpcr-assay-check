@@ -1,0 +1,101 @@
+# Example assay: Campylobacter jejuni, the FAM/TAMRA channel of the laboratory's Campylobacter
+# duplex (Campylobacter spp. VIC + C. jejuni FAM). One primer pair, one probe.
+#
+# HOW THE DUPLEX IS SET UP (2026-12-07)
+#   Three files, because the tool judges inclusivity and off-target specificity against ONE
+#   target per file (see campylobacter_spp_duplex.yaml):
+#     * campylobacter_spp_duplex.yaml: the Campylobacter spp. PCR, full run;
+#     * campylobacter_jejuni_duplex.yaml (this file): the C. jejuni PCR, full run;
+#     * campylobacter_duplex_mix.yaml: all six oligos in one mix, for oligo design only
+#       (run with --qc-only).
+#
+# PROVENANCE
+#   Sequences, labels, reference fragment, annealing temperature and the intended target
+#   supplied by the user (2026-12-07): a laboratory-developed test (LDT), annealing 60 C, the
+#   standard ABI program. Not checked against a publication or kit insert: no source was given.
+#   Probe label "FAM-...-TAMRA": a linear probe, no MGB or other Tm-raising modification, so
+#   the unmodified-probe ladder of R9 applies (docs/MISMATCH_CLASSES.md). Oligo names as given
+#   (Camjej-F, -R, -P; "Camjej-F " with a trailing space read as Camjej-F).
+#
+# WHAT WAS CHECKED (2026-12-07, offline, against the supplied reference only)
+#   * Reference (78 nt): forward primer at 1-26 exactly; reverse primer site at 54-78 (reverse
+#     complement), 0 mismatches; probe at 28-51 on the antisense strand (reverse complement),
+#     0 mismatches. Amplicon 78 bp, the whole reference.
+#   * One base between the forward primer and the probe site, two between the probe site and
+#     the reverse primer site: no overlap.
+#   * NOT checked: the target gene and the reference's accession (not given); no live run yet.
+#
+# TARGET (the user: "must detect only Campylobacter jejuni")
+#   C. jejuni, taxid 197 (resolved live on 2026-09-23, docs/clinical_pathogen_panels.md),
+#   with both subspecies (jejuni and doylei).
+#
+# TIER GROUPS, AND WHY (suggested 2026-12-07, the user's to change)
+#   1. Near neighbours (near_neighbour_taxids): C. coli, the species closest to C. jejuni and
+#      the commonest other human Campylobacter, and C. upsaliensis, C. helveticus and C. lari,
+#      the other thermotolerant Campylobacter species of human stool. All must not be detected
+#      by this channel. C. coli 195 was resolved live on 2026-09-23; the other taxids are from
+#      Claude's knowledge, NOT resolved live: check them.
+#   2. The clinical organism list (exclusivity_organisms): the other Campylobacter species
+#      found in humans, the closest genera Arcobacter and Helicobacter, the bacterial enteric
+#      pathogens of a gastrointestinal panel, the commonest stool flora, and Candida albicans.
+#      Names are resolved at run time.
+#   Human DNA is searched as the default background.
+
+assay_name: Campylobacter jejuni (duplex, FAM channel)
+forward: {name: Camjej-F, sequence: TGATGAGGCAAAAAGTAGAACAGATT}
+reverse: {name: Camjej-R, sequence: TGTGGGTGATAACGACCTATAACAG}
+probe:
+  - {name: Camjej-P, sequence: CCCACTATACGGGCTGATTTGACA, reporter: FAM, quencher: TAMRA}
+template_type: DNA
+target:
+  taxid: 197                     # Campylobacter jejuni (resolved live 2026-09-23)
+reference_amplicons:             # as supplied by the user (accession not known)
+  - name: Camjej-ref
+    sequence: TGATGAGGCAAAAAGTAGAACAGATTTTGTCAAATCAGCCCGTATAGTGGGTGCTGTTATAGGTCGTTATCACCCACA
+near_neighbour_taxids:           # 1. the thermotolerant Campylobacter species of human stool
+  - 195                          # Campylobacter coli (resolved live 2026-09-23)
+  - 28080                        # Campylobacter upsaliensis (not resolved live: check)
+  - 28079                        # Campylobacter helveticus (not resolved live: check)
+  - 201                          # Campylobacter lari (not resolved live: check)
+exclusivity_organisms:
+  # 2a. other Campylobacter species found in humans
+  - Campylobacter fetus
+  - Campylobacter hyointestinalis
+  - Campylobacter concisus
+  - Campylobacter ureolyticus
+  - Campylobacter curvus
+  - Campylobacter showae
+  # 2b. the closest genera
+  - Arcobacter butzleri
+  - Arcobacter cryaerophilus
+  - Helicobacter pylori
+  - Helicobacter pullorum
+  - Helicobacter cinaedi
+  # 2c. bacterial enteric pathogens of a gastrointestinal panel
+  - Salmonella enterica
+  - Shigella sonnei
+  - Shigella flexneri
+  - Escherichia coli
+  - Yersinia enterocolitica
+  - Vibrio parahaemolyticus
+  - Aeromonas hydrophila
+  - Plesiomonas shigelloides
+  - Clostridioides difficile
+  # 2d. commonest stool flora and yeast
+  - Bacteroides fragilis
+  - Enterococcus faecalis
+  - Klebsiella pneumoniae
+  - Proteus mirabilis
+  - Pseudomonas aeruginosa
+  - Candida albicans
+oligo_source: >-
+  Supplied by the user (2026-12-07) as the C. jejuni part of the laboratory's Campylobacter
+  duplex PCR (LDT, FAM/TAMRA probe); not checked against a publication or kit insert.
+
+settings:                        # only what differs from the defaults, for this assay
+  reaction:
+    annealing_temp_C: 60         # the laboratory's protocol (user, 2026-12-07)
+  search:
+    background_taxids: [9606]    # human background search
+  variants:
+    source: datasets             # bacterium: every genome assembly (newest first, 20,000 per run)

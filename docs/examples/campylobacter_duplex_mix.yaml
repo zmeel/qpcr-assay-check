@@ -1,0 +1,55 @@
+# Example assay: the laboratory's Campylobacter duplex as one mix (Campylobacter spp. VIC/MGB +
+# C. jejuni FAM/TAMRA): two primer pairs, two probes, two amplified regions, two channels.
+#
+# USE THIS FILE FOR OLIGO DESIGN ONLY:  qpcr-assay-check run ... --qc-only
+#   It checks the six oligos as one mix: Tm, GC and runs per oligo, and hairpins and dimers
+#   across both primer pairs and both probes (e.g. a Camspp primer pairing with a Camjej
+#   primer). A full run of this file would judge both channels against one target (the genus)
+#   and the variant analysis would read only the first region, so for inclusivity and
+#   specificity run the two single-target files:
+#     * campylobacter_spp_duplex.yaml   (Campylobacter spp., VIC)
+#     * campylobacter_jejuni_duplex.yaml (C. jejuni, FAM)
+#   KNOWN LIMITATION of the oligo QC with two regions (checked 2026-12-07, QC-only run): it
+#   still looks for every oligo in the FIRST region's reference, so Camjej-F, Camjej-R and
+#   Camjej-P are reported "not found in the reference amplicon" (they are found, exactly, in
+#   their own reference: see campylobacter_jejuni_duplex.yaml); and "probe Tm minus mean primer
+#   Tm" compares each probe with the primers of both PCRs ("the worst of 2 variants"). Read
+#   those three site checks and the two Tm-difference ranges as artefacts; the single-target
+#   files give the right values. The hairpin and dimer checks cover all six oligos together.
+#   Provenance and checks: see those two files. Supplied by the user (2026-12-07), an LDT,
+#   annealing 60 C, the standard ABI program; not checked against a publication or kit insert.
+
+assay_name: Campylobacter duplex (spp. VIC + C. jejuni FAM), oligo design
+forward:
+  - {name: Camspp-F, sequence: TGGCATATACAATGAGACGCAAT}
+  - {name: Camjej-F, sequence: TGATGAGGCAAAAAGTAGAACAGATT}
+reverse:
+  - {name: Camspp-R, sequence: TCCGAACTGGGACATATTTTATAGATT}
+  - {name: Camjej-R, sequence: TGTGGGTGATAACGACCTATAACAG}
+probe:
+  - {name: Camspp-P, sequence: CTCCACCTCGCGG, reporter: VIC, quencher: NFQ, modifications: [MGB]}
+  - {name: Camjej-P, sequence: CCCACTATACGGGCTGATTTGACA, reporter: FAM, quencher: TAMRA}
+template_type: DNA
+target:
+  taxid: 194                     # genus Campylobacter (not resolved live: check)
+loci:
+  - name: Campylobacter spp.
+    primers: [Camspp-F, Camspp-R]
+    probes: [Camspp-P]
+    references:
+      - {name: Camspp-ref, sequence: ATGGCATATACAATGAGACGCAATACCGCGAGGTGGAGCAAATCTATAAAATATGTCCCAGTTCGGA}
+  - name: C. jejuni
+    primers: [Camjej-F, Camjej-R]
+    probes: [Camjej-P]
+    references:
+      - {name: Camjej-ref, sequence: TGATGAGGCAAAAAGTAGAACAGATTTTGTCAAATCAGCCCGTATAGTGGGTGCTGTTATAGGTCGTTATCACCCACA}
+channels:
+  - {name: Campylobacter spp., reporter: VIC, probes: [Camspp-P], target_taxid: 194}
+  - {name: C. jejuni, reporter: FAM, probes: [Camjej-P], target_taxid: 197}
+oligo_source: >-
+  Supplied by the user (2026-12-07) as the laboratory's Campylobacter duplex PCR (LDT); not
+  checked against a publication or kit insert.
+
+settings:                        # only what differs from the defaults, for this assay
+  reaction:
+    annealing_temp_C: 60         # the laboratory's protocol (user, 2026-12-07)

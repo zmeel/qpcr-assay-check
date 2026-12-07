@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-11-30T16:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-07T14:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -59,6 +59,13 @@ Nothing since v2.3.0.[^changelog]
 
 # Next, waiting on the user
 
+- Campylobacter duplex (LDT, 2026-12-07; [assay](assays/campylobacter-duplex.md)): three
+  example files, one per PCR (*Campylobacter* spp., *C. jejuni*) and one for the oligo design of
+  the mix (`--qc-only`).
+  - **Next:** live runs of the two single-target files, which also check six taxids not yet
+    resolved live.
+  - **Open:** whether to make the oligo QC region-aware (the mix file shows three false "not
+    found" site checks).
 - S. aureus (realT Martineau): first live run 2026-11-30 ([run](runs/staphylococcus-aureus-2026-11-30.md)).
   - **Decide:** whether *S. argenteus* should be detected (22 amplicons, all detected: the
     Exceeds limit).

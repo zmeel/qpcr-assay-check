@@ -1,0 +1,97 @@
+# Example assay: Campylobacter species, the VIC/MGB channel of the laboratory's Campylobacter
+# duplex (Campylobacter spp. VIC + C. jejuni FAM). One primer pair, one probe.
+#
+# HOW THE DUPLEX IS SET UP (2026-12-07)
+#   Three files, because the tool judges inclusivity and off-target specificity against ONE
+#   target per file, and its variant analysis covers only the first region of a multi-region
+#   file (see campylobacter_duplex_mix.yaml):
+#     * campylobacter_spp_duplex.yaml (this file): the Campylobacter spp. PCR, full run;
+#     * campylobacter_jejuni_duplex.yaml: the C. jejuni PCR, full run;
+#     * campylobacter_duplex_mix.yaml: all six oligos in one mix, for oligo design only
+#       (run with --qc-only): hairpins and dimers across the two primer pairs and probes.
+#
+# PROVENANCE
+#   Sequences, labels, reference fragment, annealing temperature and the intended targets
+#   supplied by the user (2026-12-07): a laboratory-developed test (LDT), annealing 60 C, the
+#   standard ABI program. Not checked against a publication or kit insert: no source was given.
+#   Probe label "VIC-...-MGB"; quencher NFQ (non-fluorescent quencher; the user, 2026-10-05:
+#   MGB probes have non-fluorescent quenchers). Oligo names as given (Camspp-F, -R, -P).
+#
+# WHAT WAS CHECKED (2026-12-07, offline, against the supplied reference only)
+#   * Reference (67 nt): forward primer at 2-24 exactly; reverse primer site at 41-67 (reverse
+#     complement), 0 mismatches; probe at 26-38 on the antisense strand (reverse complement),
+#     0 mismatches. Amplicon 66 bp (positions 2-67): the reference carries one base (A) before
+#     the forward primer, kept as supplied.
+#   * One base between the forward primer and the probe site, two between the probe site and
+#     the reverse primer site: no overlap.
+#   * The probe is a 13-mer MGB probe, so the MGB ladder of R9 applies (docs/MISMATCH_CLASSES.md):
+#     one mismatch under the MGB (the probe's 3'-most 7 nt) is a likely failure.
+#   * NOT checked: the target gene and the reference's accession (not given); no live run yet.
+#
+# TARGET, AND WHY (suggested 2026-12-07, the user's to change)
+#   The user: "must detect the most important human Campylobacter pathogens". The target is the
+#   genus Campylobacter (194), so the variant analysis reads every Campylobacter genome
+#   assembly at NCBI. Its percentage is dominated by C. jejuni and C. coli, which make up most of
+#   the sequenced genomes; the Needs-attention and per-type tables show which species the PCR
+#   misses (e.g. C. concisus or C. ureolyticus, if they are not meant to be detected).
+#   Leaving species out of the target (target.taxa) is not possible with variants.source:
+#   datasets (no 'NOT' filter in the NCBI Datasets genome listing).
+#
+# TIER GROUPS, AND WHY (suggested 2026-12-07, the user's to change)
+#   1. Near neighbours (near_neighbour_taxids): Helicobacter and Arcobacter, the closest genera
+#      outside Campylobacter (order Campylobacterales), both found in human stool
+#      (enterohepatic Helicobacter, A. butzleri) and easily confused with Campylobacter. Taxids
+#      from Claude's knowledge, NOT resolved live: check them. NCBI may file some former
+#      Arcobacter species under Aliarcobacter; the run's tier table shows what was searched.
+#   2. The clinical organism list (exclusivity_organisms): the bacterial enteric pathogens of a
+#      gastrointestinal panel, the commonest stool flora, and Candida albicans. Names are
+#      resolved at run time.
+#   Human DNA is searched as the default background.
+
+assay_name: Campylobacter spp. (duplex, VIC channel)
+forward: {name: Camspp-F, sequence: TGGCATATACAATGAGACGCAAT}
+reverse: {name: Camspp-R, sequence: TCCGAACTGGGACATATTTTATAGATT}
+probe:
+  - {name: Camspp-P, sequence: CTCCACCTCGCGG, reporter: VIC, quencher: NFQ, modifications: [MGB]}
+template_type: DNA
+target:
+  taxid: 194                     # genus Campylobacter (not resolved live: check)
+reference_amplicons:             # as supplied by the user (accession not known)
+  - name: Camspp-ref
+    sequence: ATGGCATATACAATGAGACGCAATACCGCGAGGTGGAGCAAATCTATAAAATATGTCCCAGTTCGGA
+near_neighbour_taxids:           # 1. closest genera outside Campylobacter (not resolved live)
+  - 209                          # Helicobacter
+  - 28196                        # Arcobacter
+exclusivity_organisms:
+  # 2. bacterial enteric pathogens of a gastrointestinal panel
+  - Salmonella enterica
+  - Shigella sonnei
+  - Shigella flexneri
+  - Escherichia coli
+  - Yersinia enterocolitica
+  - Vibrio parahaemolyticus
+  - Vibrio cholerae
+  - Aeromonas hydrophila
+  - Plesiomonas shigelloides
+  - Clostridioides difficile
+  - Listeria monocytogenes
+  # commonest stool flora and yeast
+  - Bacteroides fragilis
+  - Enterococcus faecalis
+  - Enterococcus faecium
+  - Klebsiella pneumoniae
+  - Proteus mirabilis
+  - Citrobacter freundii
+  - Pseudomonas aeruginosa
+  - Candida albicans
+oligo_source: >-
+  Supplied by the user (2026-12-07) as the Campylobacter spp. part of the laboratory's
+  Campylobacter duplex PCR (LDT, VIC-MGB probe); not checked against a publication or kit insert.
+
+settings:                        # only what differs from the defaults, for this assay
+  reaction:
+    annealing_temp_C: 60         # the laboratory's protocol (user, 2026-12-07)
+  search:
+    background_taxids: [9606]    # human background search
+  variants:
+    source: datasets             # bacterium: every genome assembly (newest first, 20,000 per run)

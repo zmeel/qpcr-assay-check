@@ -11,6 +11,19 @@ a release's, that installation is the release, unchanged, wherever it runs.
 
 ## [Unreleased]
 
+### Added
+- **Example assay: the laboratory's Campylobacter duplex** (LDT, supplied by the user
+  2026-12-07; not checked against a publication). Three files:
+  - `docs/examples/campylobacter_spp_duplex.yaml`: *Campylobacter* spp., VIC/MGB, target the
+    genus;
+  - `docs/examples/campylobacter_jejuni_duplex.yaml`: *C. jejuni*, FAM/TAMRA, with *C. coli*,
+    *C. upsaliensis*, *C. helveticus* and *C. lari* as near neighbours;
+  - `docs/examples/campylobacter_duplex_mix.yaml`: all six oligos, for `--qc-only`.
+
+  One file per target, because a file is judged against one target and the variant analysis
+  reads only its first region. All oligos are exact in their supplied references; no live run
+  yet.
+
 ### Changed
 - **The report for assays with long oligos** (S. aureus, 2026-11-30).
   - **Variant tables:** the whole-fragment alignments get a smaller print font when the three

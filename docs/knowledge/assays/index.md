@@ -2,6 +2,7 @@
 
 The example assays: where the sequences come from and what was checked.
 
+* [Campylobacter duplex (Campylobacter spp. VIC/MGB + C. jejuni FAM/TAMRA)](campylobacter-duplex.md) - The laboratory's Campylobacter duplex LDT, set up as three files - one per PCR for the full run (genus Campylobacter; C. jejuni) and one mix file for the oligo design of all six oligos together; supplied by the user, no publication, no live run yet.
 * [Entamoeba histolytica, SSU rRNA (one FAM-MGB probe)](entamoeba-histolytica-ssu.md) - One primer pair and an MGB probe in the 18S rRNA gene; variants from about 2,345 Nucleotide rRNA records because only 13 genome assemblies exist.
 * [Enterovirus (realT, in-house) RT-qPCR](enterovirus-realt.md) - In-house 5' UTR assay with two forward primers, a degenerate reverse primer and an MGB probe; human enteroviruses, not rhinoviruses.
 * [Giardia lamblia, SSU rRNA (Verweij 2004 multiplex)](giardia-lamblia-ssu.md) - One primer pair and a linear FAM/BHQ1 probe in the 18S rRNA gene, 63 bp; the supplied reference sequence was the three oligos concatenated, so the real amplicon was taken from NCBI instead.
