@@ -2,6 +2,7 @@
 
 What each working session did, newest first (the former progress log).
 
+* [Campylobacter spp.: the first live runs](2026-12-09-01-campylobacter-spp-first-runs.md) - Session log of 2026-12-09.
 * [Campylobacter duplex assay files](2026-12-07-01-campylobacter-duplex.md) - Session log of 2026-12-07.
 * [S. aureus: the first live run, and the report for long oligos](2026-11-30-01-staphylococcus-aureus-first-run.md) - Session log of 2026-11-30.
 * [S. aureus assay file (realT Martineau)](2026-11-27-02-staphylococcus-aureus-assay.md) - Session log of 2026-11-27.

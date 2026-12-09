@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-12-07T14:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-09T10:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -45,6 +45,7 @@ Nothing since v2.3.0.[^changelog]
 
 | Assay | Run | Result |
 |---|---|---|
+| Campylobacter spp. (duplex, VIC) | [2026-12-09 01:07Z](runs/campylobacter-spp-2026-12-09.md) | Exceeds limit: Helicobacter and Arcobacter 16S amplicons detected; 99.2% of 44,452 detectable, but C. fetus, C. concisus, C. hyointestinalis and C. ureolyticus fail at the MGB probe; coverage 100,000 of 166,584 (Incomplete) |
 | S. aureus (realT Martineau) | [2026-11-30 14:51Z](runs/staphylococcus-aureus-2026-11-30.md) | first live run, v2.3.0: Exceeds limit, 22 *S. argenteus* amplicons detected by the probe; clinical list Incomplete (site and hit-list caps); inclusivity No flags (99.8% of 11,844 collected 2023-2026) |
 | Neisseria | [2026-10-02 21:13Z](runs/neisseria-2026-10-02.md) | all 51,545 genomes; 85.8% by collection year, 89.0% by release; Review |
 | Legionella | [2026-10-07 09:48Z](runs/legionella-2026-10-07.md) | Incomplete: 46.1% undetermined; 94.0% of 1,690 collected 2023-2026; first run with the new R9 ladder |
@@ -62,8 +63,12 @@ Nothing since v2.3.0.[^changelog]
 - Campylobacter duplex (LDT, 2026-12-07; [assay](assays/campylobacter-duplex.md)): three
   example files, one per PCR (*Campylobacter* spp., *C. jejuni*) and one for the oligo design of
   the mix (`--qc-only`).
-  - **Next:** live runs of the two single-target files, which also check six taxids not yet
-    resolved live.
+  - **Campylobacter spp.:** first runs 2026-12-09 ([run](runs/campylobacter-spp-2026-12-09.md)).
+    - **To decide:** whether *C. fetus*, *C. concisus*, *C. hyointestinalis* and
+      *C. ureolyticus*, which fail at the MGB probe, must be detected.
+    - **Off-target:** *Helicobacter* and *Arcobacter* cross-detection (16S).
+    - **Coverage:** about four more runs.
+  - **Next:** live runs of the C. jejuni file and of the mix (`--qc-only`).
   - **Open:** whether to make the oligo QC region-aware (the mix file shows three false "not
     found" site checks).
 - S. aureus (realT Martineau): first live run 2026-11-30 ([run](runs/staphylococcus-aureus-2026-11-30.md)).

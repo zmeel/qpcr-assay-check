@@ -66,7 +66,10 @@ variant analysis reads only the first region of a file with several. So:
 - **Taxids:** the genus *Campylobacter* (194), *Helicobacter* (209), *Arcobacter* (28196),
   *C. upsaliensis* (28080), *C. helveticus* (28079) and *C. lari* (201) are from Claude's
   knowledge and not resolved live; a live run checks them.
-- **Live runs:** none yet.
+- **Live runs:** Campylobacter spp. on 2026-12-09
+  ([run](../runs/campylobacter-spp-2026-12-09.md)). The amplicon lies in the 16S rRNA gene. The
+  probe misses *C. fetus*, *C. concisus*, *C. hyointestinalis* and *C. ureolyticus*, and detects
+  some *Helicobacter* and *Arcobacter* 16S records. The C. jejuni file has not been run yet.
 
 [^spp]: docs/examples/campylobacter_spp_duplex.yaml (provenance and checks in its header)
 [^jejuni]: docs/examples/campylobacter_jejuni_duplex.yaml

@@ -11,6 +11,10 @@ a release's, that installation is the release, unchanged, wherever it runs.
 
 ## [Unreleased]
 
+### Fixed
+- **Thousands separators** in the inclusivity lines "N of M listed assemblies not assessed yet"
+  and "… could not be downloaded" (Campylobacter spp., 2026-12-09: "66535 of 166584").
+
 ### Added
 - **Example assay: the laboratory's Campylobacter duplex** (LDT, supplied by the user
   2026-12-07; not checked against a publication). Three files:

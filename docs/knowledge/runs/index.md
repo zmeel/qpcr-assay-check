@@ -2,6 +2,7 @@
 
 Live runs the user made and their key numbers.
 
+* [Campylobacter spp. (duplex, VIC), 2026-12-09 (01:07Z, after several runs)](campylobacter-spp-2026-12-09.md) - First live runs of the Campylobacter spp. PCR (commit a5b77df): Exceeds limit, Helicobacter and Arcobacter amplicons detected by the probe; 99.2% of 44,452 genomes collected 2023-2026 detectable, but C. fetus, C. concisus, C. hyointestinalis, C. ureolyticus and others fail at the MGB probe; coverage 100,000 of 166,584 assemblies, still Incomplete.
 * [Entamoeba histolytica, 2026-10-05 12:49Z (complete)](entamoeba-2026-10-05-complete.md) - Every one of the 2,345 records assessed after the EFetch fix; 86.4% detectable of 81 records; still Exceeds limit from the products in other Entamoeba species.
 * [Entamoeba histolytica, 2026-10-05 10:10Z (first run)](entamoeba-2026-10-05.md) - Exceeds limit from 62 predicted products in other Entamoeba species; the target itself 84.9% detectable of 73 records, Incomplete for want of recent records.
 * [Enterovirus, 2026-09-30 (complete)](enterovirus-2026-09-30.md) - All 13,109 near-complete records; 91.6% detectable in 2023-2026 (98.6% with at risk) - Review; 4 predicted rhinovirus products the probe would detect.
