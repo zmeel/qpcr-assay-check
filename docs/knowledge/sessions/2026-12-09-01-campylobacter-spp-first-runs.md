@@ -25,6 +25,20 @@ generated: { by: claude-code/agent, at: 2026-12-09T10:00:00Z }
   - raising `max_sites_per_query`;
   - the C. jejuni and mix runs.
 
+- **C. fetus must be detected** (user). Advisor asked
+  ([advice](../../reviews/2026-12-09-c-fetus-advisor.md)).
+  - **The advice:**
+    - first test the current duplex with C. fetus reference strains;
+    - if needed, a second VIC MGB probe for the C. fetus site variant. It would also detect
+      the C. concisus group and puts more weight on the primers for H. cinaedi and
+      H. fennelliae;
+    - or a separate C. fetus PCR.
+  - **Checked before reporting:**
+    - the candidate is Camspp-P with the record's two site changes, CTCCATCTCGCGA: GC 8/13,
+      and its 3′ end TCGCGA is self-complementary;
+    - the five C. fetus RefSeq 16S records in the advisor's table carry that site.
+  - Nothing built: the user decides.
+
 # Related
 
 - [Campylobacter spp. run of 2026-12-09](../runs/campylobacter-spp-2026-12-09.md)
