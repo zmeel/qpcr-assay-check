@@ -33,6 +33,14 @@ generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
   - RPA-appropriate oligo limits, if wanted;
   - the probe's label and read-out chemistry.
 
+- **Correction by the user**, with the two LUNAS papers (de Stigter et al. 2026, ACS Sensors and
+  Angewandte Chemie): it is not a PCR. A1' is the Cas9 sgRNA sequence, and the tool is to check
+  only the sequences (mismatches), not the consequences. No new code.
+  - The file's header now says so, says where in the record the mismatches are, and says which
+    parts to ignore.
+  - The PAM reading of A1' (−1/−2 GG) is noted as general Cas9 knowledge, not confirmed.
+  - Open: the second sgRNA, and whether A1' includes the PAM.
+
 # Related
 
 - [N. gonorrhoeae RPA-LUNAS](../assays/neisseria-gonorrhoeae-rpa-lunas.md)

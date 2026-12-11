@@ -1,27 +1,39 @@
-# Example assay: Neisseria gonorrhoeae RPA-LUNAS: one primer pair (FW3, RV3) and one probe (A1').
+# Example assay: Neisseria gonorrhoeae RPA-LUNAS: RPA primers FW3 and RV3, and the target site
+# of the Cas9 guide RNA A1' (entered as the 'probe').
 #
-# READ FIRST: RPA IS NOT PCR
-#   RPA-LUNAS is named after recombinase polymerase amplification, an isothermal method, while
-#   this tool evaluates TaqMan real-time PCR. What carries over and what does not:
-#     * Carries over: where the oligos bind in every N. gonorrhoeae genome and in off-target
-#       organisms (mismatches, gaps, 3' ends), and which amplicons two facing primers can form.
-#     * Does NOT carry over as such: the mismatch classes (docs/MISMATCH_CLASSES.md) rest on PCR
-#       with Taq polymerase (Stadhouders 2010, Lefever 2013); RPA uses another polymerase and is
-#       generally described as more tolerant of primer mismatches, so a "likely failure" here is
-#       a prediction for Taq, not for RPA. The Tm, hairpin and dimer checks are evaluated at
-#       'reaction.annealing_temp_C' below, which for RPA should be the reaction temperature;
-#       the default 60 C is a PCR value and is a PLACEHOLDER until the laboratory gives its
-#       RPA temperature. The oligo-length and Tm preferences are TaqMan design guidance: RPA
-#       primers of about 30 nt will be flagged as long by design, not as a fault.
-#     * The probe is evaluated as a linear (unmodified) probe; its label and chemistry in the
-#       LUNAS read-out were not given.
+# READ FIRST: A SEQUENCE CHECK, NOT A PCR EVALUATION (the user, 2026-12-11)
+#   LUNAS (de Stigter et al., ACS Sensors 2026, doi:10.1021/acssensors.5c05012, supplied by
+#   the user): the target is amplified by RPA (isothermal, about 40 C) and detected by two dCas9
+#   proteins carrying split NanoLuc luciferase halves, each guided by its own sgRNA to
+#   neighbouring sites on the amplicon; binding both reconstitutes the luciferase. There is no
+#   TaqMan probe. A1' is the sequence of an sgRNA (the user), entered here as the 'probe' only so
+#   that the tool locates its site in every genome and every off-target hit. This file was not
+#   checked against the paper: its N. gonorrhoeae assay targets dcmH with guides NG008 and
+#   NG004, whose sequences are in its Supporting Information, which was not supplied.
+#
+#   Use the record for the SEQUENCES: where FW3, RV3 and A1' bind in each genome and in other
+#   organisms, and which mismatches and gaps each site has (position from the oligo's 3' end,
+#   oligo base-template base). Where to read them: Part B "Where the target differs from the
+#   oligos" (per-oligo totals and site maps), the whole-fragment tables, and the workbook sheets
+#   "Oligo variants", "Mismatch positions", "Fragment variants" and "Off-target sites".
+#
+#   Ignore the CONSEQUENCES the tool attaches: the classes (perfect ... likely failure, R1-R9)
+#   and the inclusivity and specificity statuses built on them rest on TaqMan PCR with Taq
+#   polymerase; the oligo-design checks (Tm, length, hairpins, dimers, probe-to-primer Tm) use
+#   TaqMan limits at 'reaction.annealing_temp_C', a PLACEHOLDER (60 C, the PCR default). None
+#   of this describes RPA or dCas9 binding.
+#
+#   For A1', read the positions from its 3' end. If A1' is written as the 20-nt protospacer
+#   plus the 3-nt PAM (it ends in AGG, an NGG motif; not confirmed by the user), positions -1
+#   and -2 are the PAM's GG and -3 its N, and -4 onward the protospacer from its PAM-proximal
+#   end. That reading is general Cas9 knowledge, not from the supplied papers.
 #
 # PROVENANCE
 #   Oligos, names and reference fragment supplied by the user (2026-12-11), lower case, given
 #   here in upper case. The reference is "based on GenBank CP145052.1 = WHO_F_2024" (the user):
 #   the WHO 2024 N. gonorrhoeae reference strain F. Not checked against a publication or kit
-#   insert: no source was given. The probe was given as "TaqMan probe (A1')"; reporter and
-#   quencher not given. Oligo names as given (FW3, RV3), except the probe: A1' is written
+#   insert: no source was given. A1' was first given as "TaqMan probe (A1')", then (the user,
+#   2026-12-11) as the Cas9 sgRNA sequence. Oligo names as given (FW3, RV3), except A1', written
 #   A1-prime, as oligo names take no apostrophe.
 #
 # WHAT WAS CHECKED (2026-12-11, offline, against the supplied reference only)
@@ -29,12 +41,11 @@
 #     complement) exactly; probe A1-prime at 100-122 on the sense strand, exactly. Amplicon 211 bp.
 #     Each oligo occurs once in the reference.
 #   * The reference contains single-base runs (up to 8 A or T) and an inverted repeat around
-#     the probe site (CGCCTGCGG ... CCGCAGGCG): the QC-only run shows the hairpins it forms.
-#   * QC-only run (2026-12-11, at the placeholder 60 C): FW3 and RV3 Tm 72.3 and 74.5 C and the
-#     211 bp amplicon are outside the TaqMan limits (expected for RPA oligos, see READ FIRST);
-#     RV3 has 4 G/C in its last 5 nt, a run of 5 and a run of 4 G; the probe has 3 more G than
-#     C. The probe forms a HAIRPIN with a predicted Tm of 61 C: at an RPA temperature far below
-#     60 C it would be folded. Worth checking whatever the read-out chemistry.
+#     the A1' site (CGCCTGCGG ... CCGCAGGCG).
+#   * QC-only run (2026-12-11, TaqMan limits at the placeholder 60 C; see READ FIRST): it
+#     flags the primers' Tm (72.3 and 74.5 C) and the 211 bp amplicon, and a hairpin of A1'
+#     as a DNA oligo. As A1' is an sgRNA sequence, not a probe, these say nothing about the
+#     test.
 #   * NOT checked: that the fragment occurs exactly in CP145052.1, and how many copies a
 #     genome carries (no live run yet).
 #
@@ -56,7 +67,7 @@ assay_name: Neisseria gonorrhoeae RPA-LUNAS
 forward: {name: FW3, sequence: ACAACAGAAGCCATTGCCTTTCCTTCCTGA}
 reverse: {name: RV3, sequence: TCCGACTTTTTGGGGTGCAGTTCAAGAGCG}
 probe:
-  - {name: A1-prime, sequence: CTGAAAATTCAGGTGGCCGCAGG}   # A1'; label not given
+  - {name: A1-prime, sequence: CTGAAAATTCAGGTGGCCGCAGG}   # A1': Cas9 sgRNA target site (see READ FIRST)
 template_type: DNA
 target:
   taxid: 485                     # Neisseria gonorrhoeae
@@ -102,7 +113,7 @@ oligo_source: >-
 
 settings:                        # only what differs from the defaults, for this assay
   reaction:
-    annealing_temp_C: 60         # PLACEHOLDER (PCR default): replace with the RPA reaction temperature
+    annealing_temp_C: 60         # PLACEHOLDER (PCR default); used only by the TaqMan checks, not by the sequence check
   search:
     background_taxids: [9606]    # human background search
   variants:

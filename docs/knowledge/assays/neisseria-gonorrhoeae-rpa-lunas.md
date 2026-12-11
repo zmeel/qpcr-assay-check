@@ -1,7 +1,7 @@
 ---
 type: Assay
 title: Neisseria gonorrhoeae RPA-LUNAS
-description: An isothermal RPA test for N. gonorrhoeae (FW3, RV3, probe A1'), evaluated with the TaqMan model - binding sites and amplicons carry over, the Taq-based mismatch classes and the PCR Tm limits do not; reaction temperature not yet given; no live run.
+description: An RPA-LUNAS test for N. gonorrhoeae (RPA primers FW3 and RV3, Cas9 sgRNA target A1' entered as the probe), used only as a sequence check - where the oligos bind and with which mismatches; the TaqMan classes, statuses and oligo limits do not apply; no live run.
 resource: ../../examples/neisseria_gonorrhoeae_rpa_lunas.yaml
 tags: [assay, example, DNA, bacterium, rpa]
 status: draft
@@ -28,17 +28,28 @@ publication or kit insert was given.[^assay-file]
 
 - **Positions:** FW3 at 1-30, the probe at 100-122 (sense strand) and the RV3 site at 182-211,
   all exact; a 211 bp amplicon.
-- **QC-only run:**
-  - the primer Tm (72-74 C) and the amplicon length are outside the TaqMan limits, as expected
-    for RPA oligos;
-  - the probe forms a hairpin with a predicted Tm of 61 C. That would be stable at any RPA
-    temperature.
+- **QC-only run:** it flags the primer Tm, the amplicon length and a hairpin of A1' as a DNA
+  oligo. Those are TaqMan checks, which do not apply here.
 
-# RPA, not PCR
+# A sequence check, not a PCR evaluation
 
-The tool models TaqMan PCR. Binding sites, mismatches and possible amplicons carry over. The
-mismatch classes (Taq polymerase data) and the oligo limits do not carry over as such. The
-reaction temperature is a placeholder (60 C) until the laboratory gives its RPA temperature.
+LUNAS amplifies the target by RPA (about 40 C) and detects it with two dCas9 split-luciferase
+sensors, each guided by its own sgRNA (de Stigter et al., ACS Sensors 2026, supplied by the
+user). A1' is an sgRNA sequence (the user, 2026-12-11), entered as the 'probe' so that the tool
+locates its site.
+
+The user wants the record only for the sequences: the binding sites and their mismatches. Read
+them in:
+
+- Part B, "Where the target differs from the oligos";
+- the whole-fragment tables;
+- the workbook sheets "Oligo variants", "Mismatch positions", "Fragment variants" and
+  "Off-target sites".
+
+Do not use the classes, statuses and TaqMan oligo checks: they are not about RPA or dCas9.
+
+The paper's own *N. gonorrhoeae* guides (dcmH, NG008 and NG004) were not compared, because their
+sequences are in its Supporting Information. A second sgRNA, as LUNAS uses two, was not given.
 
 # Tiers
 
@@ -54,9 +65,8 @@ Human DNA is the background.
 
 # Open
 
-- **RPA reaction temperature:** not given yet.
-- **Oligo limits:** whether to set RPA-appropriate limits.
-- **Probe:** the label and read-out chemistry.
+- **The second sgRNA:** not given yet.
+- **PAM:** whether A1' includes it (it ends in AGG).
 - **Live runs:** none yet.
 
 [^assay-file]: docs/examples/neisseria_gonorrhoeae_rpa_lunas.yaml (provenance and checks in its header)

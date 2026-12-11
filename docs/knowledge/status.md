@@ -61,8 +61,9 @@ Nothing since v2.3.0.[^changelog]
 # Next, waiting on the user
 
 - N. gonorrhoeae RPA-LUNAS (2026-12-11; [assay](assays/neisseria-gonorrhoeae-rpa-lunas.md)): example file
-  built. Waiting on the RPA reaction temperature (placeholder 60 C) and the probe's label. The
-  probe forms a hairpin with a predicted Tm of 61 C. No live run yet.
+  built, as a sequence check only: A1' is a Cas9 sgRNA target site, not a probe; ignore the
+  TaqMan classes and limits. Open: the second sgRNA, and whether A1' includes the PAM. No live
+  run yet.
 - Campylobacter duplex (LDT, 2026-12-07; [assay](assays/campylobacter-duplex.md)): three
   example files, one per PCR (*Campylobacter* spp., *C. jejuni*) and one for the oligo design of
   the mix (`--qc-only`).
