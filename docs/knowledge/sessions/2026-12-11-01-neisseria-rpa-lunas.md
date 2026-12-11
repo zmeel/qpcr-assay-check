@@ -1,0 +1,38 @@
+---
+type: Session
+title: "N. gonorrhoeae RPA-LUNAS assay file"
+description: "Session log of 2026-12-11."
+tags: [session]
+session_date: 2026-12-11
+session_label: "2026-12-11"
+generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
+---
+
+# 2026-12-11: N. gonorrhoeae RPA-LUNAS assay file
+
+- **The request:** an assay file for an RPA-LUNAS test that should detect only *N. gonorrhoeae*.
+  The user supplied the primers FW3 and RV3, probe A1', and a 211-nt reference based on
+  CP145052.1 (WHO_F_2024).
+- **Built:** `docs/examples/neisseria_gonorrhoeae_rpa_lunas.yaml`
+  ([assay](../assays/neisseria-gonorrhoeae-rpa-lunas.md)).
+  - All oligos are exact in the reference; the amplicon is 211 bp.
+  - The probe is written A1-prime, because oligo names take no apostrophe.
+  - Tiers: *N. meningitidis*; commensal *Neisseria* and Neisseriaceae; other organisms of
+    urogenital, rectal and pharyngeal specimens.
+- **RPA is not PCR.** The file's header says what carries over: binding sites and amplicons.
+  The Taq-based mismatch classes and the PCR Tm limits do not. The reaction temperature is a
+  placeholder (60 C).
+- **Checked:**
+  - `validate` passes;
+  - QC-only run: Exceeds limit on the PCR Tm limits (primers 72-74 C), as expected for RPA
+    oligos;
+  - the probe forms a hairpin with a predicted Tm of 61 C;
+  - ruff, ruff format and `pytest -m "not live"` pass.
+- **Open, for the user:**
+  - the RPA reaction temperature;
+  - RPA-appropriate oligo limits, if wanted;
+  - the probe's label and read-out chemistry.
+
+# Related
+
+- [N. gonorrhoeae RPA-LUNAS](../assays/neisseria-gonorrhoeae-rpa-lunas.md)

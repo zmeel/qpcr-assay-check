@@ -1,0 +1,109 @@
+# Example assay: Neisseria gonorrhoeae RPA-LUNAS: one primer pair (FW3, RV3) and one probe (A1').
+#
+# READ FIRST: RPA IS NOT PCR
+#   RPA-LUNAS is named after recombinase polymerase amplification, an isothermal method, while
+#   this tool evaluates TaqMan real-time PCR. What carries over and what does not:
+#     * Carries over: where the oligos bind in every N. gonorrhoeae genome and in off-target
+#       organisms (mismatches, gaps, 3' ends), and which amplicons two facing primers can form.
+#     * Does NOT carry over as such: the mismatch classes (docs/MISMATCH_CLASSES.md) rest on PCR
+#       with Taq polymerase (Stadhouders 2010, Lefever 2013); RPA uses another polymerase and is
+#       generally described as more tolerant of primer mismatches, so a "likely failure" here is
+#       a prediction for Taq, not for RPA. The Tm, hairpin and dimer checks are evaluated at
+#       'reaction.annealing_temp_C' below, which for RPA should be the reaction temperature;
+#       the default 60 C is a PCR value and is a PLACEHOLDER until the laboratory gives its
+#       RPA temperature. The oligo-length and Tm preferences are TaqMan design guidance: RPA
+#       primers of about 30 nt will be flagged as long by design, not as a fault.
+#     * The probe is evaluated as a linear (unmodified) probe; its label and chemistry in the
+#       LUNAS read-out were not given.
+#
+# PROVENANCE
+#   Oligos, names and reference fragment supplied by the user (2026-12-11), lower case, given
+#   here in upper case. The reference is "based on GenBank CP145052.1 = WHO_F_2024" (the user):
+#   the WHO 2024 N. gonorrhoeae reference strain F. Not checked against a publication or kit
+#   insert: no source was given. The probe was given as "TaqMan probe (A1')"; reporter and
+#   quencher not given. Oligo names as given (FW3, RV3), except the probe: A1' is written
+#   A1-prime, as oligo names take no apostrophe.
+#
+# WHAT WAS CHECKED (2026-12-11, offline, against the supplied reference only)
+#   * Reference (211 nt, 38.4% GC): FW3 at 1-30 exactly; RV3 binding site at 182-211 (reverse
+#     complement) exactly; probe A1-prime at 100-122 on the sense strand, exactly. Amplicon 211 bp.
+#     Each oligo occurs once in the reference.
+#   * The reference contains single-base runs (up to 8 A or T) and an inverted repeat around
+#     the probe site (CGCCTGCGG ... CCGCAGGCG): the QC-only run shows the hairpins it forms.
+#   * QC-only run (2026-12-11, at the placeholder 60 C): FW3 and RV3 Tm 72.3 and 74.5 C and the
+#     211 bp amplicon are outside the TaqMan limits (expected for RPA oligos, see READ FIRST);
+#     RV3 has 4 G/C in its last 5 nt, a run of 5 and a run of 4 G; the probe has 3 more G than
+#     C. The probe forms a HAIRPIN with a predicted Tm of 61 C: at an RPA temperature far below
+#     60 C it would be folded. Worth checking whatever the read-out chemistry.
+#   * NOT checked: that the fragment occurs exactly in CP145052.1, and how many copies a
+#     genome carries (no live run yet).
+#
+# TARGET (the user: "Test should exclusively detect N. gonorrhoeae")
+#   N. gonorrhoeae, taxid 485 (used in the live runs of the N. gonorrhoeae example since
+#   2026-09-29).
+#
+# TIER GROUPS, AND WHY (suggested 2026-12-11, the user's to change)
+#   1. Near neighbours: N. meningitidis (487, from the user's live runs), the closest species
+#      and the one most often behind false-positive gonococcal NAAT results.
+#   2. Commensal Neisseria of the throat and genital tract, and other Neisseriaceae: the
+#      second most frequent source of false-positive gonococcal results, above all in
+#      pharyngeal and rectal specimens.
+#   3. Other organisms of urogenital, rectal and pharyngeal specimens, including the other
+#      sexually transmitted pathogens.
+#   Names in groups 2 and 3 are resolved at run time. Human DNA is the default background.
+
+assay_name: Neisseria gonorrhoeae RPA-LUNAS
+forward: {name: FW3, sequence: ACAACAGAAGCCATTGCCTTTCCTTCCTGA}
+reverse: {name: RV3, sequence: TCCGACTTTTTGGGGTGCAGTTCAAGAGCG}
+probe:
+  - {name: A1-prime, sequence: CTGAAAATTCAGGTGGCCGCAGG}   # A1'; label not given
+template_type: DNA
+target:
+  taxid: 485                     # Neisseria gonorrhoeae
+reference_amplicons:             # as supplied by the user, based on CP145052.1 (WHO_F_2024)
+  - name: NG-RPA-WHO_F_2024
+    sequence: >-
+      ACAACAGAAGCCATTGCCTTTCCTTCCTGAAAAAAGTTTTTCAAATGCTATCAAAATAAAAAAAATGATAGCAATCTATTTTTTAACGCCTGCGGATGCCTGAAAATTCAGGTGGCCGCAGGCGTTTTTTTACATCTAAAAAAACGTCTCCCCTCCCTCTTTCTGATAAATAAAAAACAGTCGCTCTTGAACTGCACCCCAAAAAGTCGGA
+near_neighbour_taxids:
+  - 487                          # Neisseria meningitidis
+exclusivity_organisms:
+  # 2. commensal Neisseria and other Neisseriaceae
+  - Neisseria lactamica
+  - Neisseria polysaccharea
+  - Neisseria cinerea
+  - Neisseria subflava
+  - Neisseria mucosa
+  - Neisseria sicca
+  - Neisseria flavescens
+  - Neisseria elongata
+  - Kingella kingae
+  - Eikenella corrodens
+  - Moraxella catarrhalis
+  # 3. other organisms of urogenital, rectal and pharyngeal specimens
+  - Chlamydia trachomatis
+  - Mycoplasma genitalium
+  - Trichomonas vaginalis
+  - Treponema pallidum
+  - Haemophilus ducreyi
+  - Ureaplasma urealyticum
+  - Gardnerella vaginalis
+  - Lactobacillus crispatus
+  - Streptococcus agalactiae
+  - Streptococcus pyogenes
+  - Haemophilus influenzae
+  - Staphylococcus aureus
+  - Escherichia coli
+  - Enterococcus faecalis
+  - Candida albicans
+oligo_source: >-
+  Supplied by the user (2026-12-11) as the N. gonorrhoeae RPA-LUNAS test (FW3, RV3, probe A1', here A1-prime),
+  reference based on GenBank CP145052.1 (WHO_F_2024); not checked against a publication or kit
+  insert.
+
+settings:                        # only what differs from the defaults, for this assay
+  reaction:
+    annealing_temp_C: 60         # PLACEHOLDER (PCR default): replace with the RPA reaction temperature
+  search:
+    background_taxids: [9606]    # human background search
+  variants:
+    source: datasets             # bacterium: every genome assembly (newest first, 20,000 per run)

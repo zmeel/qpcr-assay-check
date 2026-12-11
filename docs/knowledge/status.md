@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-12-09T10:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -60,6 +60,9 @@ Nothing since v2.3.0.[^changelog]
 
 # Next, waiting on the user
 
+- N. gonorrhoeae RPA-LUNAS (2026-12-11; [assay](assays/neisseria-gonorrhoeae-rpa-lunas.md)): example file
+  built. Waiting on the RPA reaction temperature (placeholder 60 C) and the probe's label. The
+  probe forms a hairpin with a predicted Tm of 61 C. No live run yet.
 - Campylobacter duplex (LDT, 2026-12-07; [assay](assays/campylobacter-duplex.md)): three
   example files, one per PCR (*Campylobacter* spp., *C. jejuni*) and one for the oligo design of
   the mix (`--qc-only`).

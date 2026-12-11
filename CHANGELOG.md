@@ -16,6 +16,12 @@ a release's, that installation is the release, unchanged, wherever it runs.
   and "… could not be downloaded" (Campylobacter spp., 2026-12-09: "66535 of 166584").
 
 ### Added
+- **Example assay: N. gonorrhoeae RPA-LUNAS** (`docs/examples/neisseria_gonorrhoeae_rpa_lunas.yaml`;
+  supplied by the user 2026-12-11; not checked against a publication). The oligos are exact in
+  the supplied 211-nt reference (based on CP145052.1, WHO_F_2024).
+  - **RPA, not PCR:** the header says what the TaqMan model can and cannot tell for an
+    isothermal test.
+  - **Reaction temperature:** a placeholder until the laboratory gives it.
 - **Example assay: the laboratory's Campylobacter duplex** (LDT, supplied by the user
   2026-12-07; not checked against a publication). Three files:
   - `docs/examples/campylobacter_spp_duplex.yaml`: *Campylobacter* spp., VIC/MGB, target the
