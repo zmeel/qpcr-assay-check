@@ -35,6 +35,9 @@ a release's, that installation is the release, unchanged, wherever it runs.
   yet.
 
 ### Changed
+- **Site maps scale to the largest share** (user, 2026-12-12: on the fixed 0-100% scale, 2 of
+  4,285 genomes did not show). All oligo maps of a record share one axis, topped at the
+  largest share rounded up (0.01% ... 100%), and the top is printed on the axis.
 - **The report for assays with long oligos** (S. aureus, 2026-11-30).
   - **Variant tables:** the whole-fragment alignments get a smaller print font when the three
     sites together exceed 72 bases (never below 5.4 pt). At 26 + 31 + 32 nt the tables were

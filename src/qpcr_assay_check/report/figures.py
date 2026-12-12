@@ -191,9 +191,16 @@ def mismatch_columns(result: RunResult) -> list[tuple[str, str, str, int, dict[i
 
 def site_maps(result: RunResult) -> list[Markup]:
     """Per oligo, where the target genomes differ from it (P3)."""
+    maps = mismatch_columns(result)
+    # one scale for all maps of the record, topped at the largest share, so that a few genomes
+    # show and the oligos stay comparable (user, 2026-12-12)
+    largest = max((c.total / judged for _n, _r, _s, judged, cols in maps if judged
+                   for c in cols.values() if c.total), default=1.0)  # fmt: skip
+    top = charts.scale_top(largest)
     out = []
-    for name, role, seq, judged, columns in mismatch_columns(result):
-        svg = charts.site_map(name, seq, judged, columns, 0 if role == "probe" else 5)
+    for name, role, seq, judged, columns in maps:
+        svg = charts.site_map(name, seq, judged, columns, 0 if role == "probe" else 5,
+                              top_share=top)  # fmt: skip
         if svg:
             out.append(Markup(svg))  # noqa: S704 - SVG from numbers, names escaped
     return out

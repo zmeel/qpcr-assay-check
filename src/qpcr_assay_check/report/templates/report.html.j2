@@ -445,7 +445,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 {% if site_maps %}
 <h3 id="site-maps">Where the target differs from the oligos</h3>
 <div class="maps">{% for m in site_maps %}{{ m }}{% endfor %}</div>
-<p class="meta">Per oligo, each base 5′→3′: the share of judged {{ 'records' if nuc else 'genomes' }} (best copy) with a mismatch there, on a linear scale, coloured by the class of the whole site (not the effect of that one base); the count is printed above the column; a bar under a base marks gaps; the primer 3′ end (last 5 nt) is bracketed. A base that matches through a degenerate code is not a mismatch. The numbers: workbook, sheet "Mismatch positions"; each variant with its rule and changes: the whole-fragment table below and sheet "Oligo variants".</p>
+<p class="meta">Per oligo, each base 5′→3′: the share of judged {{ 'records' if nuc else 'genomes' }} (best copy) with a mismatch there, on a linear scale from 0 to the share printed at its top (one scale for all oligos, topped at the largest share, so that a few genomes show), coloured by the class of the whole site (not the effect of that one base); the count is printed above the column; a bar under a base marks gaps; the primer 3′ end (last 5 nt) is bracketed. A base that matches through a degenerate code is not a mismatch. The numbers: workbook, sheet "Mismatch positions"; each variant with its rule and changes: the whole-fragment table below and sheet "Oligo variants".</p>
 {% endif %}
 <h3>Whole fragment (forward + probe + reverse combined)</h3>
 {% if fragments %}

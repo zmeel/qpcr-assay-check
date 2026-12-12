@@ -123,3 +123,15 @@ def test_no_figure_holds_a_number_the_report_text_lacks(n1):
     table = html[html.index("<h4>Per year (whole fragment)</h4>") :]
     for n in re.findall(r"(\d+) · ", svg):
         assert f">{n}" in table or f"{n} " in table
+
+
+def test_the_site_maps_scale_to_the_largest_share_so_a_few_genomes_show():
+    # user, 2026-12-12: 2 of 4,285 genomes were invisible on a 0-100% scale
+    assert charts.scale_top(2 / 4285) == 0.0005 and charts.scale_top(0.3) == 0.5
+    assert charts.scale_top(0.0) == 0.0001 and charts.scale_top(1.0) == 1.0
+    svg = charts.site_map("F", "ACGTACGTAC", 4285, {6: SiteColumn({"tolerated": 2})}, 5,
+                          top_share=0.0005)  # fmt: skip
+    assert ">0.05%</text>" in svg and "(scale 0-0.05%)" in parse(svg).get("aria-label")
+    heights = [float(h) for h in re.findall(r'<rect [^>]*height="([\d.]+)"', svg)]
+    assert max(heights) > 25  # nearly the full 30-px plot, not a 1-px sliver
+    assert ">100%</text>" in charts.site_map("F", "ACGT", 10, {}, 0)  # default unchanged

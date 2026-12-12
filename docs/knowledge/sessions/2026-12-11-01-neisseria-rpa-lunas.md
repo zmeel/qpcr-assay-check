@@ -46,6 +46,10 @@ generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
   - the region is cut by a contig end in 15,714 of 20,000 assemblies;
   - *N. lactamica* carries FW3 and A1' perfectly; RV3 was not found there.
 
+- **Site maps** (user, 2026-12-12: "The bars on the graph should be larger"):
+  - the maps now share one scale, topped at the largest share rounded up, printed on the axis;
+  - for this run: 0.05%, so FW3's 2 of 4,285 genomes fill the plot.
+
 # Related
 
 - [N. gonorrhoeae RPA-LUNAS](../assays/neisseria-gonorrhoeae-rpa-lunas.md)

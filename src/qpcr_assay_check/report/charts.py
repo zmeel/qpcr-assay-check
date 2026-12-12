@@ -355,23 +355,41 @@ _SITE_FILL = {
 _SITE_ORDER = ("tolerated", "at_risk", "likely_failure", "indeterminate")
 
 
+SCALE_TOPS = (0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0)
+
+
+def scale_top(share: float) -> float:
+    """The smallest round axis top (0.01% ... 100%) at or above ``share`` (a fraction)."""
+    return next((t for t in SCALE_TOPS if share <= t), 1.0)
+
+
 def site_map(
-    name: str, oligo: str, judged: int, columns: dict[int, SiteColumn], tail: int, width: int = 640
+    name: str,
+    oligo: str,
+    judged: int,
+    columns: dict[int, SiteColumn],
+    tail: int,
+    width: int = 640,
+    top_share: float = 1.0,
 ) -> str:
     """Where the target genomes differ from one oligo: one column per base (5'->3'), its height
-    the share of judged genomes with a mismatch there on a linear 0-100% scale, split by the class
-    of the whole site (not the effect of that one base), the genome count above every non-zero
-    column, gaps as a tick below the axis, the primer 3' end (last ``tail`` bases) bracketed."""
+    the share of judged genomes with a mismatch there on a linear scale from 0 to ``top_share``
+    (printed on the axis; the maps of one record share it), split by the class of the whole
+    site (not the effect of that one base), the genome count above every non-zero column, gaps
+    as a tick below the axis, the primer 3' end (last ``tail`` bases) bracketed. User,
+    2026-12-12: on a fixed 0-100% scale 2 of 4,285 genomes did not show."""
     n = len(oligo)
     if not n or judged <= 0:
         return ""
-    left, plot_h, top = 30, 30, 24
+    left, plot_h, top = 40, 30, 24
     col = min(12.0, (width - left - 8) / n)
+    top_share = min(1.0, max(top_share, 1e-9))
+    top_label = f"{100 * top_share:g}%"
     body: list[str] = [
         f'<line x1="{left}" x2="{left + col * n:.1f}" y1="{top + plot_h}" y2="{top + plot_h}" '
         f'stroke="{INK}" stroke-width="0.8"/>',
         f'<text x="{left - 4}" y="{top + 4}" text-anchor="end" font-size="8.5" fill="{MUTED}">'
-        "100%</text>",
+        f"{top_label}</text>",
         f'<text x="{left - 4}" y="{top + plot_h}" text-anchor="end" font-size="8.5" '
         f'fill="{MUTED}">0</text>',
     ]
@@ -384,7 +402,7 @@ def site_map(
                 k = c.by_class.get(cls, 0)
                 if not k:
                     continue
-                hgt = max(1.0, plot_h * k / judged)
+                hgt = max(1.0, min(plot_h, plot_h * k / judged / top_share))
                 y -= hgt
                 stroke = ' stroke="#8A97A3" stroke-width="0.6"' if cls == "indeterminate" else ""
                 body.append(
@@ -413,9 +431,14 @@ def site_map(
                     f'fill="{INK}">3′</text>')  # fmt: skip
     body.append(f'<text x="0" y="11" font-size="11" font-weight="600" fill="{INK}">'
                 f"{escape(name)}</text>")  # fmt: skip
-    label = f"{name}: genomes with a mismatch per base, of {judged:,} judged: " + (
-        "; ".join(f"base {i + 1} {columns[i].total:,}" for i in sorted(columns) if columns[i].total)
-        or "none"
+    label = (
+        f"{name}: genomes with a mismatch per base, of {judged:,} judged (scale 0-{top_label}): "
+        + (
+            "; ".join(
+                f"base {i + 1} {columns[i].total:,}" for i in sorted(columns) if columns[i].total
+            )
+            or "none"
+        )
     )
     return _svg(left + n * col + 16, top + plot_h + 28, label, body, "fig sitemap")
 
