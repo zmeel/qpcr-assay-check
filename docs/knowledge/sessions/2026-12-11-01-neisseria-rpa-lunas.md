@@ -41,6 +41,11 @@ generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
   - The PAM reading of A1' (−1/−2 GG) is noted as general Cas9 knowledge, not confirmed.
   - Open: the second sgRNA, and whether A1' includes the PAM.
 
+- **First run** (2026-12-11 22:48Z; [run](../runs/neisseria-rpa-lunas-2026-12-11.md)):
+  - all three sites are perfect in nearly all of the 4,285 genomes with the region;
+  - the region is cut by a contig end in 15,714 of 20,000 assemblies;
+  - *N. lactamica* carries FW3 and A1' perfectly; RV3 was not found there.
+
 # Related
 
 - [N. gonorrhoeae RPA-LUNAS](../assays/neisseria-gonorrhoeae-rpa-lunas.md)

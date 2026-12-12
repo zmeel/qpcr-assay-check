@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-12T10:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -45,6 +45,7 @@ Nothing since v2.3.0.[^changelog]
 
 | Assay | Run | Result |
 |---|---|---|
+| N. gonorrhoeae RPA-LUNAS (sequence check) | [2026-12-11 22:48Z](runs/neisseria-rpa-lunas-2026-12-11.md) | FW3, A1' and RV3 perfect in 4,283 of 4,285 genomes; region cut by a contig end in 15,714 of 20,000 assemblies; N. lactamica carries FW3 and A1' perfectly, RV3 not found there |
 | Campylobacter spp. (duplex, VIC) | [2026-12-09 01:07Z](runs/campylobacter-spp-2026-12-09.md) | Exceeds limit: Helicobacter and Arcobacter 16S amplicons detected; 99.2% of 44,452 detectable, but C. fetus, C. concisus, C. hyointestinalis and C. ureolyticus fail at the MGB probe; coverage 100,000 of 166,584 (Incomplete) |
 | S. aureus (realT Martineau) | [2026-11-30 14:51Z](runs/staphylococcus-aureus-2026-11-30.md) | first live run, v2.3.0: Exceeds limit, 22 *S. argenteus* amplicons detected by the probe; clinical list Incomplete (site and hit-list caps); inclusivity No flags (99.8% of 11,844 collected 2023-2026) |
 | Neisseria | [2026-10-02 21:13Z](runs/neisseria-2026-10-02.md) | all 51,545 genomes; 85.8% by collection year, 89.0% by release; Review |
