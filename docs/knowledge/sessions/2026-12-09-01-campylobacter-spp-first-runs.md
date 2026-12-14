@@ -39,6 +39,13 @@ generated: { by: claude-code/agent, at: 2026-12-09T10:00:00Z }
     - the five C. fetus RefSeq 16S records in the advisor's table carry that site.
   - Nothing built: the user decides.
 
+- **2026-12-14:** the user sent the run with coverage complete and a colleague's BLAST analysis to
+  compare ([run](../runs/campylobacter-spp-2026-12-09.md)).
+  - Both find the same probe variant (−8, −1) and the same primer positions.
+  - The shares differ because the datasets differ.
+  - Suggestion 1 still leaves *C. fetus* with a mismatch at −7, under the MGB; suggestion 2
+    (with Y) matches it.
+
 # Related
 
 - [Campylobacter spp. run of 2026-12-09](../runs/campylobacter-spp-2026-12-09.md)

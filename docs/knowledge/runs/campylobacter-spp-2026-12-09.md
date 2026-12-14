@@ -59,6 +59,50 @@ failure (0.78%). Over all 98,964 genomes with the region, the detectable ones ar
 
 **Length:** 19 A4 pages; the decision box is on page 3.
 
+# Coverage complete, 2026-12-14 10:42Z
+
+Commit `a9adfa3`, inputs hash `1d9b6b9a...`.
+
+**Coverage:** 166,661 of 166,713 assemblies assessed (3 to go). The region was found in 165,355.
+The clinical organism list is now complete, with no amplicon.
+
+**Results unchanged:**
+- *Helicobacter* and *Arcobacter* amplicons: Exceeds limit.
+- 99.2% of 44,596 genomes collected 2023-2026 detectable.
+
+**Probe Camspp-P:** 163,217 perfect, 2,125 likely failure.
+- **The −8 C-A plus −1 G-T variant:**
+  - *C. fetus*: 558 genomes, plus 37 subsp. *testudinum*;
+  - *C. concisus* group: 440;
+  - *C. hyointestinalis*, *C. vicugnae*, *C. coli* and others: 163;
+  - *C. ureolyticus*: 35;
+  - *C. sputorum*: 21.
+- **Single mismatches under the MGB in *C. jejuni*:**
+  - −2 G-T: 397;
+  - −4 G-T: 148;
+  - −5 C-A: 23.
+
+**Compared with a colleague's BLAST analysis (2026-11-19, Word document):** 4,846 BLAST
+sequences, 66 unique, mismatches counted per oligo position. Both analyses find the same
+variants at the same positions:
+
+| Oligo | Colleague (target-strand position) | This tool (position from the 3′ end) |
+|---|---|---|
+| Probe | positions 1 and 8, about 24% of sequences | −1 and −8 |
+| Forward | position 18 (16%) | −6 |
+| Forward | position 14 (2.8%) | −10 |
+| Reverse | positions 18 and 19 | −18 and −19 |
+
+The shares differ: about 24% of the BLAST sequences against 1.3% of the genomes. A BLAST set
+weights species diversity (many 16S records of *C. fetus*, *C. concisus* and others); the
+genome set is mostly *C. jejuni* and *C. coli*. Neither is the population.
+
+**The colleague's probe suggestions,** checked against the reference:
+- **Suggestion 1, TGCTCCACCTCGCG:** shifted 2 nt to the probe's 5′ end. It still has 1 mismatch
+  for *C. fetus*, at −7, under the MGB. Its site abuts the reverse primer site (0 nt).
+- **Suggestion 2, TGCTCCAYCTCGCG:** matches *C. fetus*.
+- **In both:** the *C. jejuni* −2 variant moves to the probe's 3′ terminal base.
+
 # Related
 
 - [Campylobacter duplex](../assays/campylobacter-duplex.md)
