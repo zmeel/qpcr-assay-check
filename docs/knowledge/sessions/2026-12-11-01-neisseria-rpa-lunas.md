@@ -50,6 +50,13 @@ generated: { by: claude-code/agent, at: 2026-12-11T14:00:00Z }
   - the maps now share one scale, topped at the largest share rounded up, printed on the axis;
   - for this run: 0.05%, so FW3's 2 of 4,285 genomes fill the plot.
 
+- **Second run** (2026-12-13, coverage complete):
+  - three sites perfect in more than 99.8% of the 9,928 genomes with the whole region;
+  - the region is cut by a contig end in 81% of the assemblies;
+  - the check for the opposite primer is cut at 1,000 sites;
+  - the record shows "commit not known" (the GUI image was built without the commit; the code
+    is a9adfa3 by fingerprint).
+
 # Related
 
 - [N. gonorrhoeae RPA-LUNAS](../assays/neisseria-gonorrhoeae-rpa-lunas.md)

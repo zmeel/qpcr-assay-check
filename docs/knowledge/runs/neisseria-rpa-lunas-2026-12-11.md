@@ -1,6 +1,6 @@
 ---
 type: Run
-title: N. gonorrhoeae RPA-LUNAS, 2026-12-11 (22:48Z, first run)
+title: N. gonorrhoeae RPA-LUNAS, 2026-12-11 (first run) and 2026-12-13 (coverage complete)
 description: "First run of the RPA-LUNAS sequence check (commit 500f1df): FW3, A1' and RV3 perfect in 4,283 of 4,285 genomes with the region; the region is cut by a contig end in 15,714 of the 20,000 assemblies assessed; N. lactamica (4 records) carries FW3 and A1' perfectly, RV3 not found there."
 tags: [run, neisseria, lunas]
 status: draft
@@ -49,6 +49,44 @@ statuses and oligo limits do not apply to RPA-LUNAS.[^assay]
 - **Clinical organism list:** A1' had 5,680 relevant alignments, of which 2,248 were checked;
   RV3 had 16,441, of which 4,000 were checked. Most are *E. coli* hits.
 - **Background:** FW3 was cut at 2,000.
+
+# Second run, 2026-12-13 13:16Z
+
+Inputs hash `a5bcf631...`; code fingerprint `65e77da835f0`, the code of commit `a9adfa3`. The
+record says "commit not known": the GUI image was built without the commit.
+
+**Coverage complete:** 52,010 of 52,049 assemblies assessed (39 could not be downloaded).
+- The region was found whole in 9,928.
+- It was **cut by a contig end in 42,052** (81%). Of the 10,279 genomes collected 2023-2026,
+  8,123 are undetermined, so inclusivity stays Incomplete (more than 25% undetermined).
+
+**Target sequences**, in the 9,928 genomes:
+
+| Oligo | Perfect | Other |
+|---|---|---|
+| FW3 | 9,924 | 4 with 1 mismatch |
+| A1' | 9,913 | 12 tolerated, 2 at risk, 1 indeterminate |
+| RV3 | 9,925 | 3 changed |
+
+- **Four genomes with no fully matching copy:**
+  - GCA_030543205.1 (contig): RV3 heavily changed, with deletions; A1' −4 and −7; FW3 −5;
+  - GCA_058716805.1: A1' −2 G-T;
+  - GCF_900454075.1: RV3 poly-T run 5→4;
+  - GCA_986496985.1 (complete): A1' insertion between −7 and −6.
+- **Site maps:** scale 0-0.2%.
+
+**Off-target sequences:** as in the first run, now without the site cap.
+- *N. lactamica*: FW3 and A1' perfect, no RV3 site, no amplicon.
+- *N. meningitidis*: A1' −4/−7.
+- *E. coli* (6,425 sites): A1' 3 mismatches.
+- *H. influenzae* (124 sites): A1' 5 mismatches.
+- *Eikenella corrodens*: A1' 3 mismatches and 1 gap.
+- *N. mucosa*: RV3 4 mismatches and 1 gap.
+- *N. sicca*: A1' 5 mismatches and 1 gap.
+- No amplicon in any tier.
+
+**Still Incomplete:** the check for the opposite primer covered only 1,000 of 2,507 off-target
+primer sites (`partner_scan_max_windows`).
 
 # Related
 
