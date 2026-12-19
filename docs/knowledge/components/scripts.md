@@ -20,6 +20,9 @@ sources:
 - `scripts/check_blast_stats.py`, `measure_borderline.py`, `probe_variant_sources.py`,
   `validate_assessment.py`, `resolve_pathogen_panel_taxids.py`: one-off checks behind recorded
   facts.
+- `scripts/lock_requirements.sh`: writes `requirements.lock`, the exact versions and hashes of
+  every package the Docker image installs (pyproject.toml with the gui extra), by running uv in
+  the Dockerfile's Python image ([decision](../decisions/2026-12-19-locked-image-packages.md)).
 - `scripts/build_knowledge.py`: writes the generated parts of this bundle;
   `scripts/knowledge_viewer.py` (with `knowledge_viewer.html`) writes a self-contained viewer of it
   to `work/knowledge-viewer.html`.

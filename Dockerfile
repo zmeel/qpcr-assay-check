@@ -8,9 +8,15 @@
 FROM python:3.12-slim AS build
 
 WORKDIR /src
+# The packages first, at the exact versions and SHA-256 hashes of requirements.lock
+# (scripts/lock_requirements.sh): every image has the same ones, and --require-hashes refuses any
+# other file. Then the tool itself without dependencies; pip check fails the build when
+# pyproject.toml asks for a package the lockfile lacks.
+COPY requirements.lock ./
+RUN pip install --no-cache-dir --no-compile --require-hashes -r requirements.lock
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir --no-compile ".[gui]"
+RUN pip install --no-cache-dir --no-compile --no-deps . && pip check
 
 FROM python:3.12-slim
 

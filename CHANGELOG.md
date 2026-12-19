@@ -35,6 +35,11 @@ a release's, that installation is the release, unchanged, wherever it runs.
   yet.
 
 ### Changed
+- **The Docker image installs locked package versions** (`requirements.lock`, made by
+  `scripts/lock_requirements.sh` with uv in the Dockerfile's Python image): every package at an
+  exact version, installed with `--require-hashes`, then the tool with `--no-deps` and a
+  `pip check`. Before, each build took the newest versions `pyproject.toml` allows. The analysis
+  code and its fingerprint do not change; `pip install` outside Docker is unchanged.
 - **Site maps scale to the largest share** (user, 2026-12-12: on the fixed 0-100% scale, 2 of
   4,285 genomes did not show). All oligo maps of a record share one axis, topped at the
   largest share rounded up (0.01% ... 100%), and the top is printed on the axis.

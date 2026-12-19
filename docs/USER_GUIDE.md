@@ -96,6 +96,22 @@ known". `qpcr-assay-check fingerprint` (in the container: `docker compose run --
 fingerprint`) prints the installed code's fingerprint; from v2.2.0 on CHANGELOG.md lists each
 release's, so a laboratory can confirm it runs a release unchanged.
 
+**Package versions in the image:** the Docker image installs the packages of
+`requirements.lock`, every one at an exact version and checked by the SHA-256 hashes of its
+files, and then the tool itself without dependencies. So every image built from one commit has
+the same packages, and the vulnerability check of another app on the NAS can read them. After a
+change to the dependencies in `pyproject.toml`, or to take newer versions, refresh the lockfile
+(needs Docker), rebuild and commit `requirements.lock`:
+
+```bash
+sh scripts/lock_requirements.sh
+sh scripts/build_gui.sh
+```
+
+A build fails (`pip check`) when `pyproject.toml` asks for a package the lockfile lacks. The
+lockfile does not change `pip install` or `pipx install` outside Docker: those still take the
+newest versions `pyproject.toml` allows.
+
 Without Docker: `pip install 'qpcr-assay-check[gui]'`, then
 `qpcr-assay-check gui set-password --work work` and `qpcr-assay-check gui serve --work work`
 (listens on 127.0.0.1:8080 unless `--host`/`--port` say otherwise).

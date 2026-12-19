@@ -74,7 +74,9 @@ Or with Python 3.11 or newer:
 pipx install git+https://github.com/zmeel/qpcr-assay-check.git
 ```
 
-Docker details (users, bind mounts, running in the background): [docs/USER_GUIDE.md](docs/USER_GUIDE.md#install).
+The image installs the exact package versions of `requirements.lock`, checked by their SHA-256
+hashes. Docker details (users, bind mounts, running in the background, refreshing the lockfile):
+[docs/USER_GUIDE.md](docs/USER_GUIDE.md#install).
 
 ## Quick start
 

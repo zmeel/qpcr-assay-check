@@ -39,7 +39,9 @@ v2.1.0 (2026-10-02): the browser interface on top of the v2.0.0 analysis.
 
 # On main, not yet released
 
-Nothing since v2.3.0.[^changelog]
+Fixes, report changes and example assays since v2.3.0, listed under [Unreleased] in
+CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versions from
+`requirements.lock` ([decision](decisions/2026-12-19-locked-image-packages.md)).
 
 # Latest runs
 
