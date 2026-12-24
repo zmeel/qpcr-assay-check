@@ -306,10 +306,6 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 <h3>Target detection per species</h3>
 <figure>{{ figures.species }}<figcaption>Every {{ 'record' if nuc else 'genome' }} with the whole region, all years; every species: workbook, sheet "Detection per species".</figcaption></figure>
 {% endif %}
-{% if figures.years %}
-<h3>Target detection per {{ 'collection' if r.inclusivity.status_axis == 'collection' else 'release' }} year</h3>
-<figure>{{ figures.years }}<figcaption>The status window bracketed, the years before it as one bar; pale: fewer than {{ r.config.inclusivity.min_genomes_per_year | default(30) }} judged. Every year: Part B.</figcaption></figure>
-{% endif %}
 
 {% if offtarget_species and offtarget_species.rows %}{% set ot = offtarget_species %}
 <h3>Off-target amplicons per species</h3>
@@ -329,12 +325,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 {% endif %}
 {% if fragments %}{% set fv = fragments %}
 {% set n_att = fv.attention | length + (fv.attention_grouped | sum(attribute='n')) %}{% set rec_att = (fv.attention | sum(attribute='0.count')) + (fv.attention_grouped | sum(attribute='records')) %}
-<h3>Needs attention: {{ '{:,}'.format(n_att) }} combination{{ '' if n_att == 1 else 's' }}, {{ '{:,}'.format(rec_att) }} record{{ '' if rec_att == 1 else 's' }} ({{ pct(100.0 * rec_att / fv.total) if fv.total else '–' }}){% if fv.attention | length < n_att %}; {{ fv.attention | length }} listed in Part B{% endif %}{% if fv.attention | length > attention_shown %}, the first {{ attention_shown }} here{% endif %}</h3>
-{% if fv.attention %}
-<div class="scroll"><table class="frag"{% if aln_pt %} style="--aln-pt: {{ aln_pt }}pt"{% endif %}>{{ head }}<tbody>
-{{ frag_rows(fv.attention[:attention_shown]) }}
-</tbody></table></div>
-{% else %}<p>None: every combination of the three sites is detectable.</p>{% endif %}
+<p class="lead"><strong>Needs attention:</strong> {% if n_att %}{{ n_att | n }} combination{{ '' if n_att == 1 else 's' }} of the three sites not detectable, {{ rec_att | n }} record{{ '' if rec_att == 1 else 's' }} ({{ pct(100.0 * rec_att / fv.total) if fv.total else '–' }}); listed in Part B, <a href="#needs-attention">Needs attention</a>.{% else %}none: every combination of the three sites is detectable.{% endif %}</p>
 {% endif %}
 <h3>Findings that need a decision</h3>
 {% if decisions %}<ul class="decide">{% for css, line in decisions %}<li>{{ chip(css) }} {{ line | ncbi }}</li>{% endfor %}</ul>{% else %}<p>None: no limit crossed and no evidence missing.</p>{% endif %}
@@ -487,7 +478,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 {% set fv = fragments %}
 <p><strong>{{ '{:,}'.format(fv.total) }} records with all three sites:</strong>{% for o in ['detectable', 'at risk', 'likely failure', 'undetermined'] + (['possibly unassembled'] if fv.records.get('possibly unassembled') else []) + (['detectable from parts'] if fv.records.get('detectable from parts') else []) + (['not classified'] if fv.records.get('not classified') else []) %} {{ o }} {{ pct(100.0 * fv.records.get(o, 0) / fv.total) }}{{ ',' if not loop.last }}{% endfor %}.</p>
 <p class="meta">Which site variants occur together on one template, and so each genome's outcome: the worst class of its three sites, or likely failure by the primer-pair rule (R8, Part C2). A dot is a matching base, a highlighted letter a mismatch, a grey letter a base that matches only through a degenerate code (the oligo's own, or an ambiguity code in the genome: a match, but not the same base), '-' a gap; the primer 3′ end is underlined. {% for role in ['forward', 'probe', 'reverse'] %}{% set olis = assay.by_role(role) %}{% if olis | length > 1 %}{{ role | capitalize }}: {% for o in olis %}({{ loop.index }}) {{ o.name }}{{ ', ' if not loop.last else '. ' }}{% endfor %}{% endif %}{% endfor %}Next to the class of a site that is not perfect: how often that site variant occurs among all records of the oligo, whatever the other two sites are; under the bases its changes, position from the 3′ end and oligo base–template base ("-9 Y=T": a degenerate position that still matches). Types are the organism names of the records (and assembly levels). The classes rest on published primer-mismatch data, not predicted Cq values (Part C2).</p>
-{% set n_att = fv.attention | length + (fv.attention_grouped | sum(attribute='n')) %}<h4>Needs attention ({{ '{:,}'.format(n_att) }} combination{{ '' if n_att == 1 else 's' }}, {{ fv.attention | length }} listed)</h4>
+{% set n_att = fv.attention | length + (fv.attention_grouped | sum(attribute='n')) %}<h4 id="needs-attention">Needs attention ({{ '{:,}'.format(n_att) }} combination{{ '' if n_att == 1 else 's' }}, {{ fv.attention | length }} listed)</h4>
 {% set na = fv.rule %}{% if na %}<p class="meta">Listed: the {{ na.top_per_outcome }} most frequent combinations of each outcome, and any other in at least {{ na.min_records }} records and at or above {{ '%g' % na.min_percent }}% of the {{ '{:,}'.format(fv.total) }} records with all three sites (likely failure: {{ '%g' % na.likely_failure_min_percent }}%), at most {{ na.max_rows }} rows (<code>report.needs_attention</code>, Part C). The rest are counted per outcome below; every combination is in the workbook, sheet "Fragment variants", column "Listed in the report".</p>{% endif %}
 {% if fv.attention %}
 <div class="scroll"><table class="frag"{% if aln_pt %} style="--aln-pt: {{ aln_pt }}pt"{% endif %}>{{ head }}<tbody>

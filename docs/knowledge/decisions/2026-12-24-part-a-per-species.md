@@ -1,7 +1,7 @@
 ---
 type: Decision
 title: "Part A per species: detection per species and off-target amplicons per species"
-description: "Part A shows target detection per species (all genomes with the whole region, by the outcome of their combination) and a table of the off-target species with an amplicon, those the probe detects first; the year figure in Part A puts the years before the status window into one bar."
+description: "Part A shows target detection per species (all genomes with the whole region, by the outcome of their combination) and a table of the off-target species with an amplicon, those the probe detects first; the year figure and the Needs attention rows moved to Part B (user, same day) so that the sign-off fits two A4 pages."
 tags: [decision, report]
 status: draft
 decided_on: 2026-12-24
@@ -12,14 +12,14 @@ sources:
     title: "Design review of the report (2026-12-24)"
   - id: code
     resource: ../../../src/qpcr_assay_check/report/figures.py
-    title: "src/qpcr_assay_check/report/figures.py (species_counts, species_bars, year_bars)"
+    title: "src/qpcr_assay_check/report/figures.py (species_counts, species_bars)"
 ---
 
 # Decision
 
 Step A of the design review, built at the user's request ("Build step A"):[^review]
 
-- **Detection per species** (Part A, above the year figure).
+- **Detection per species** (Part A, after "What was checked").
   - **What it counts:** one bar per species for every genome with the whole region, all years
     (not only the status window), by the outcome of its combination of sites.
   - **Species:** genus and epithet from the organism name ("Campylobacter fetus subsp.
@@ -32,8 +32,7 @@ Step A of the design review, built at the user's request ("Build step A"):[^revi
     detected, at most 10 bars, the rest one bar. The genus is shortened ("C. fetus") when all
     shown share it.
   - **Workbook:** sheet "Detection per species" holds every species.[^code]
-- **The year figure in Part A** puts the years before the status window into one bar; the
-  undated records and the window years stay. Part B keeps every year.
+- **The year figure** left Part A the same day (see "Amended"); Part B keeps both year axes.
 - **Off-target amplicons per species** (Part A, before "Where the target differs").
   - **Rows:** one per species with a predicted amplicon: primer sites (critical / warning),
     amplicons and records, detected by the probe.
@@ -50,6 +49,16 @@ The design review found two messages without a picture:
 The user: "Build step A". One deviation from the review: the year figure stays in Part A, in a
 compact form, because the status is computed over that window.
 
+# Amended (2026-12-24)
+
+The user's Campylobacter spp. record with this code (run 20261224T125346Z) printed the sign-off
+on 3 A4 pages, the findings and the decision box alone on the third. A print check of that
+record gave 2 pages only with both the year figure and the two "Needs attention" rows out of
+Part A. The user: "Move both to Part B".
+- The year figure is gone from Part A.
+- The Needs attention rows are now one line with a link to Part B's table. This reverses the
+  decision of 2026-11-27 to keep the first rows in Part A.
+
 # Effect
 
 Checked on the test fixture with three species names: the sign-off stays on 2 A4 pages and no
@@ -58,4 +67,4 @@ grows by up to 10 bars and 5 rows, and shrinks by the years before the window; t
 the user's next run.
 
 [^review]: Design review of the report (2026-12-24)
-[^code]: src/qpcr_assay_check/report/figures.py (species_counts, species_bars, year_bars)
+[^code]: src/qpcr_assay_check/report/figures.py (species_counts, species_bars)

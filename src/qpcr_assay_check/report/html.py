@@ -43,9 +43,6 @@ from .summary import summary_rows
 
 GROUP_ROWS_SHOWN = 15  # further rows per grouped table (rows that can fail: always shown)
 CLOSEST_VARIANTS_SHOWN = 5  # closest off-target binding variants shown (all in the workbook)
-# "Needs attention" rows on the sign-off pages, all in Part B (user, 2026-11-27: three rows
-# pushed the influenza A decision box to a third page)
-ATTENTION_ON_PAGE_ONE = 2
 
 _GROUPS = [
     ("forward", "Forward primer"),
@@ -829,7 +826,6 @@ def render_report(result: RunResult, cfg: Config) -> str:
             "tm": figures.tm_strip(result, cfg),
             "window": figures.window_meter(result, cfg),
             "coverage": figures.coverage_steps(result, cfg),
-            "years": figures.year_bars(result, cfg),
             "species": figures.species_bars(result, cfg),
             **{f"tier:{t}": g for t, g in figures.site_glyphs(result, cfg).items()},
         }
@@ -845,7 +841,6 @@ def render_report(result: RunResult, cfg: Config) -> str:
         level_map=figures.site_level_map(result, cfg) if cfg.report.include_charts else None,
         structure_strip=figures.structure_strip(result, cfg) if cfg.report.include_charts else None,
         coverage_figure=figures.coverage_accounting(result) if cfg.report.include_charts else None,
-        attention_shown=ATTENTION_ON_PAGE_ONE,
         oligo_totals=oligo_totals,
         qc_rows=qc_matrix(result),
         decisions=decision_lines(result, summary),

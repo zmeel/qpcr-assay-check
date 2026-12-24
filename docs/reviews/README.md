@@ -278,11 +278,12 @@ The user chose points 2, 4, 5 and 6 ("build the four fixes (2, 4, 5, 6)").
   - **Not reached:** 2 pages on the Campylobacter spp. record. A print check of the record of
     2026-12-14, with the new Part A pieces at full size, gave 2 sign-off pages only when both
     the "Needs attention" rows and the year figure leave Part A. Either alone: 3 pages.
-  - **Left to the user:** both are the user's decision (point 3 here; the first review's step
-    A).
+  - **Left to the user:** both were the user's decision (point 3 here; the first review's step
+    A). After the next run (3 pages, as predicted) the user chose "Move both to Part B"; the
+    record then prints the sign-off on 2 pages.
 - **4, example amplicon:** taken from the species the probe detects most.
 - **5, figures:** headings, one-line captions, "species not named".
 - **6, fonts:** taken up.
-- **Not built:** 1 (missed species as a finding) and 3 (Needs attention rows to Part B) wait
-  on the user. Cutting (D) is not started.
+- **3, Needs attention rows to Part B:** built (see point 2).
+- **Not built:** 1 (missed species as a finding) waits on the user. Cutting (D) is not started.
 

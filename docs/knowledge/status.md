@@ -67,10 +67,11 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
   step 1 (errors, colour, print) and step A (Part A per species) built.
   - **Second review** ([review](../reviews/2026-12-24-report-design-review-2.md)): points 2,
     4, 5 and 6 built.
-    - **Your decision:** 1 (a missed species as a finding) and 3 (Needs attention rows to
-      Part B).
-    - **2 sign-off pages on Campylobacter:** only if both the Needs attention rows and the
-      year figure leave Part A.
+    - **Point 3 and the year figure:** both moved to Part B (user: "Move both to Part B"); the
+      Campylobacter sign-off fits 2 pages again.
+    - **Your decision:** point 1, a largely missed species as a finding. *C. fetus*,
+      *C. concisus*, *C. hyointestinalis*, *C. hepaticus* and *C. ureolyticus* are nearly all
+      likely failure.
   - **Next, if wanted:** D and E, item by item.
   - **Check on the next Campylobacter run:** the length of Part A.
   - **Your decision:** shortening the "Detectable" rows and the table under the off-target map

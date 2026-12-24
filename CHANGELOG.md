@@ -73,6 +73,12 @@ a release's, that installation is the release, unchanged, wherever it runs.
   yet.
 
 ### Changed
+- **Sign-off back on two A4 pages** (user, 2026-12-24: "Move both to Part B").
+  - **Year figure:** Part A no longer shows target detection per year; Part B keeps both year
+    axes.
+  - **Needs attention:** the rows are one line in Part A, with a link to the table in Part B.
+    This reverses the 2026-11-27 decision to show the first two rows in Part A.
+  - **Print check:** the Campylobacter spp. record of 2026-12-24 goes from 3 sign-off pages to 2.
 - **The Docker image installs locked package versions** (`requirements.lock`, made by
   `scripts/lock_requirements.sh` with uv in the Dockerfile's Python image): every package at an
   exact version, installed with `--require-hashes`, then the tool with `--no-deps` and a

@@ -65,9 +65,10 @@ parts, printable on A4:
   need review, lack evidence); one line with the required statements; "What was checked" with a
   small figure per row (Tm per oligo against the primer bands, the status window against the
   limits, coverage steps, each off-target tier's closest primer site as a glyph); target detection
-  per year as stacked bars with the status window bracketed; per oligo the totals per class (the
-  mismatch maps themselves open Part B); the first "Needs attention" rows, in their coloured
-  layout (user decision);[^decision] the findings that need a decision, where specificity gaps
+  per species (with two species or more); the off-target species with an amplicon; per oligo the
+  totals per class (the mismatch maps themselves open Part B); one line counting the "Needs
+  attention" combinations, whose rows, in their coloured layout,[^decision] are in Part B (user,
+  2026-12-24, with the year figure, so that the sign-off fits two pages again); the findings that need a decision, where specificity gaps
   are one short line per tier and kind;[^twopages] the reviewer's decision box, kept on one page.
 - **Part B, evidence:** the findings no section below shows ("Other findings"; the full list is the
   workbook's sheet "Findings");[^condensed] assay; target detection (coverage, copies,

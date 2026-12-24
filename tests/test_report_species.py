@@ -62,20 +62,14 @@ def test_the_species_figure_needs_two_species_and_shortens_one_genus():
     assert ">C. jejuni<" in svg and ">C. coli<" in svg and "Genus Campylobacter" in svg
 
 
-def test_part_a_puts_the_years_before_the_window_into_one_bar(tmp_path):
-    result, cfg = run_report_result(tmp_path), load_config()
-    svg = figures.year_bars(result, cfg)
-    if svg is None:  # the fixture has no status window
-        return
-    w = figures.window(result, cfg)
-    labels = [lb for lb in charts_labels(str(svg)) if lb.isdigit()]
-    assert all(int(lb) >= w.first for lb in labels)
-
-
-def charts_labels(svg):
-    import re
-
-    return re.findall(r'text-anchor="end" fill="#17222D">([^<]+)</text>', svg)
+def test_part_a_holds_no_year_figure_and_no_needs_attention_rows(tmp_path):
+    """User, 2026-12-24 ("Move both to Part B"): the Campylobacter sign-off took 3 A4 pages."""
+    html = render_report(run_report_result(tmp_path), load_config())
+    part_a, part_b = html.split('<div class="part-b">', 1)
+    assert "year</h3>" not in part_a and 'class="frag"' not in part_a
+    assert '<a href="#needs-attention">Needs attention</a>' in part_a
+    assert '<h4 id="needs-attention">Needs attention (' in part_b
+    assert 'aria-label="By collection year' in part_b  # every year stays in Part B
 
 
 def test_off_target_species_with_amplicons_come_first_by_probe_detections():
@@ -136,9 +130,8 @@ def test_an_unnamed_species_is_labelled_so():
     assert ">species not named<" in svg and "C. sp." not in svg
 
 
-def test_part_a_figures_have_headings_and_one_font(tmp_path):
+def test_part_a_has_one_font(tmp_path):
     html = render_report(run_report_result(tmp_path), load_config())
     part_a = html[: html.index('<div class="part-b">')]
-    assert "<h3>Target detection per " in part_a
     assert '<p class="lead">The status marks where' in part_a
     assert "p.lead, ul.decide { font-family: var(--sans); }" in html

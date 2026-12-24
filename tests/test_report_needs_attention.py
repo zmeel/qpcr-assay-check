@@ -205,12 +205,6 @@ def test_an_amplicon_finding_is_one_short_line_on_the_sign_off(tmp_path):
     assert not any("Tier 'exclusivity'" in t for t in lines)
 
 
-def test_part_a_shows_two_needs_attention_rows():
-    from qpcr_assay_check.report.html import ATTENTION_ON_PAGE_ONE
-
-    assert ATTENTION_ON_PAGE_ONE == 2  # user, 2026-11-27: all of them stay in Part B
-
-
 def test_part_a_shares_print_the_count_below_one_percent():
     from qpcr_assay_check.report.summary import _share_of
 

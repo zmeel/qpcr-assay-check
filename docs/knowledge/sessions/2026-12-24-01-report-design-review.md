@@ -53,6 +53,16 @@ generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
     sign-off returns to 2 pages only if both the Needs attention rows and the year figure
     leave Part A; that is the user's decision.
 
+- **Campylobacter spp. rerun** (20261224T125346Z, commit 0e222cc):
+  - fixes 4, 5 and 6 are visible;
+  - the sign-off printed on 3 pages, as predicted;
+  - besides *C. fetus* (566 of 566) and *C. concisus* (432 of 436), the species figure shows
+    *C. hyointestinalis* (60 of 65), *C. hepaticus* (45 of 46) and *C. ureolyticus* (38 of 39)
+    as likely failure.
+
+  The user: "Move both to Part B". The year figure and the Needs attention rows left Part A;
+  the same record with these moves prints the sign-off on 2 pages.
+
 # Related
 
 - [Report](../components/report.md)

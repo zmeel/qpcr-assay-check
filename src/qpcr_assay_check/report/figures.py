@@ -126,25 +126,6 @@ def _sum_counts(rows: list[charts.YearRow]) -> charts.Counts:
     })  # fmt: skip
 
 
-def year_bars(result: RunResult, cfg: Config) -> Markup | None:
-    """Part A: the outcome per year on the status axis, the window bracketed (P2). Compact: the
-    years before the window are one bar (design review, 2026-12-24: twelve near-identical bars
-    in Part A; every year stays in Part B's figures)."""
-    inc = result.inclusivity
-    w = window(result, cfg)
-    if inc is None or w is None:
-        return None
-    axis = "collection" if inc.status_axis == "collection" else "release"
-    rows = _year_rows(result, cfg, axis)
-    undated = [r for r in rows if not r.label.isdigit() and not r.label.startswith("before ")]
-    earlier = [r for r in rows if r.label.startswith("before ")
-               or (r.label.isdigit() and int(r.label) < w.first)]  # fmt: skip
-    in_window = [r for r in rows if r.label.isdigit() and int(r.label) >= w.first]
-    if earlier:
-        undated.append(charts.YearRow(label=f"before {w.first}", counts=_sum_counts(earlier)))
-    return _markup(charts.year_bars([*undated, *in_window], title=f"Outcome per {axis} year"))
-
-
 _BINOMIAL = re.compile(r"^(?:Candidatus\s+)?([A-Z][a-z]+)\s+(sp\.|[a-z][a-z-]+)")
 
 
