@@ -14,6 +14,7 @@ decisions: this file records how they compare and what was taken up.
 | `2026-11-27-part-c-advisor.md` | the report advisor, on shortening Part C and using the page width (influenza A record of 2026-11-27 09:20Z) | 2026-11-27 |
 | `2026-12-09-c-fetus-advisor.md` | the advisor, on making the Campylobacter spp. PCR detect C. fetus (record of 2026-12-09) | 2026-12-09 |
 | `2026-12-24-report-design-review.md` | a graphic-design analysis of the report, from a separate session at the user's request (Campylobacter spp. record of 2026-12-14; in Dutch) | 2026-12-24 |
+| `2026-12-24-report-design-review-2.md` | the same reviewer, a second design analysis after steps A, B and C (Campylobacter spp. record of 2026-12-24; in Dutch) | 2026-12-24 |
 | `2026-11-26-code-review-redundancy.md` | independent senior Python code reviewer, redundant code across the repository | 2026-11-26 |
 | `2026-11-25-report-advisor-round3.md` | the same advisor, on the latest report changes, further simplifications and figures (HSV-1 record of 13:33Z) | 2026-11-25 |
 | `2026-11-20-tiers-advisor.md` | independent advisor (molecular diagnostics, in silico qPCR evaluation, scientific software), the off-target search tiers | 2026-11-20 |
