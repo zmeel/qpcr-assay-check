@@ -153,6 +153,7 @@ def species_name(name: str) -> str:
     venerealis" -> "Campylobacter fetus", "Campylobacter sp. P0109" -> "Campylobacter sp."); a
     name that is no binomial (a virus) without its strain in brackets."""
     base = re.sub(r"\s*\(.*\)\s*$", "", name).strip()
+    base = re.sub(r"^(?:uncultured|unclassified)\s+", "", base)  # an unnamed species too
     m = _BINOMIAL.match(base)
     return f"{m.group(1)} {m.group(2)}" if m else base
 
@@ -205,15 +206,17 @@ def species_bars(result: RunResult, cfg: Config) -> Markup | None:
 
     def label(sp: str) -> str:
         parts = sp.split()
-        return (
-            f"{parts[0][0]}. {' '.join(parts[1:])}" if len(genera) == 1 and len(parts) > 1 else sp
-        )
+        if parts[1:] == ["sp."]:  # second design review, 2026-12-24: "C. sp." was unclear
+            return "species not named" if len(genera) == 1 else f"{parts[0]}, species not named"
+        if len(genera) == 1 and len(parts) > 1:
+            return f"{parts[0][0]}. {' '.join(parts[1:])}"
+        return sp
 
     bars = [charts.YearRow(label=label(sp), counts=c) for sp, c in shown]
     if rest:
         others = _sum_counts([charts.YearRow("", c) for _s, c in rest])
         bars.append(charts.YearRow(label=f"{len(rest)} other species", counts=others))
-    title = "Outcome per species" + (f" (genus {next(iter(genera))})" if len(genera) == 1 else "")
+    title = f"Genus {next(iter(genera))}" if len(genera) == 1 else "Outcome per species"
     return _markup(charts.year_bars(bars, title=title))
 
 

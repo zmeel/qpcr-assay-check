@@ -74,6 +74,7 @@ details { margin: .75rem 0; }
 summary { cursor: pointer; font-family: var(--sans); font-size: .9rem; }
 summary:focus-visible, a:focus-visible { outline: 3px solid #3B5B7A; outline-offset: 2px; }
 a[href^="https://www.ncbi"] { color: #2A5B8A; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p.lead, ul.decide { font-family: var(--sans); }
 figure { margin: 1rem 0; } figcaption { font-size: .85rem; color: var(--muted); font-family: var(--sans); }
 .notice { background: var(--panel); border: 1px solid var(--rule); padding: .9rem 1.1rem; }
 .notice p { margin: .35rem 0; }
@@ -184,8 +185,11 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   table.summary th[scope=row] { min-width: 0; }
   /* the sign-off's Scope and Result columns keep room (S. aureus, 2026-11-30: squeezed to one
      word a line by the figure column and long status reasons) */
-  table.summary td.glance { width: 26%; }
-  table.summary td:nth-child(2), table.summary td:nth-child(3) { min-width: 16%; width: 16%; }
+  /* wider again (second design review, 2026-12-24: the Target detection and Coverage rows grew
+     so tall that the findings and the decision box went to a third page) */
+  table.summary th[scope=row] { width: 12%; }
+  table.summary td.glance { width: 21%; }
+  table.summary td:nth-child(2), table.summary td:nth-child(3) { min-width: 20%; width: 20%; }
   pre.aln.compact, .seq { font-size: 7.6pt; }
   td.org { min-width: 0; }
   /* nothing is cut off at the page edge: tables wrap instead of scrolling (report review
@@ -284,7 +288,7 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   {% set parts = [] %}{% if n_fail %}{% set _ = parts.append(n_fail ~ (' check exceeds a limit' if n_fail == 1 else ' checks exceed a limit')) %}{% endif %}{% if n_warn %}{% set _ = parts.append(n_warn ~ (' check needs review' if n_warn == 1 else ' checks need review')) %}{% endif %}{% if n_inc %}{% set _ = parts.append(n_inc ~ (' check has incomplete evidence or was not assessed' if n_inc == 1 else ' checks have incomplete evidence or were not assessed')) %}{% endif %}{{ (parts | join(', ')) if parts else 'No check crossed a limit and no evidence is missing' }} ({{ summary | length }} checks).</p>
 <p class="statement"><strong>In silico analysis does not replace experimental validation</strong>, and the laboratory verifies this software within its own quality system before relying on it (full text: Part C, Required statements).</p>
 <h2 id="summary" class="first">What was checked</h2>
-<p>The status marks where a limit you configured was crossed or evidence is missing; it is not a pass or fail of the assay. The laboratory decides what to do (reviewer's decision below).</p>
+<p class="lead">The status marks where a limit you configured was crossed or evidence is missing; it is not a pass or fail of the assay. The laboratory decides what to do (reviewer's decision below).</p>
 <div class="scroll"><table class="summary">
   <thead><tr><th>What was checked</th><th>Scope</th><th>Result</th><th>Status</th><th>At a glance</th></tr></thead>
   <tbody>
@@ -299,18 +303,20 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
 </table></div>
 <p class="legend-line">○ No flags, no limit crossed · △ Review, a review (WARN) limit was crossed · ▲ Exceeds limit, a FAIL limit was crossed · ◌ Incomplete or Not assessed: evidence is missing, which never counts as no flags. Limits: Part C, <a href="#limits">Limits applied</a>. Each row's evidence is in Part B. In the off-target rows, the small figure places the tier's closest primer site by its mismatches (across) and clean 3′ end (up) on the critical (cross-hatched) and warning (hatched) zones; its fill is the site's level.</p>
 {% if figures.species %}
-<figure>{{ figures.species }}<figcaption>Target detection per species: every {{ 'record' if nuc else 'genome' }} with the whole region, all years (not only the status window), by the outcome of its combination of sites; the count and the classes that are not detectable beside each bar. Every species: workbook, sheet "Detection per species".</figcaption></figure>
+<h3>Target detection per species</h3>
+<figure>{{ figures.species }}<figcaption>Every {{ 'record' if nuc else 'genome' }} with the whole region, all years; every species: workbook, sheet "Detection per species".</figcaption></figure>
 {% endif %}
 {% if figures.years %}
-<figure>{{ figures.years }}<figcaption>Target detection per {{ 'collection' if r.inclusivity.status_axis == 'collection' else 'release' }} year: the share of {{ 'records' if nuc else 'genomes' }} with the region in each outcome, the count and the classes that are not detectable beside each bar; the years before the status window as one bar, the window bracketed; years with fewer than {{ r.config.inclusivity.min_genomes_per_year | default(30) }} judged are pale ("few records") and not judged on their own. The same figure, with the other year axis beside it, opens Part B's inclusivity section; every count: workbook, sheet "Inclusivity".</figcaption></figure>
+<h3>Target detection per {{ 'collection' if r.inclusivity.status_axis == 'collection' else 'release' }} year</h3>
+<figure>{{ figures.years }}<figcaption>The status window bracketed, the years before it as one bar; pale: fewer than {{ r.config.inclusivity.min_genomes_per_year | default(30) }} judged. Every year: Part B.</figcaption></figure>
 {% endif %}
 
 {% if offtarget_species and offtarget_species.rows %}{% set ot = offtarget_species %}
 <h3>Off-target amplicons per species</h3>
 <div class="scroll"><table class="ot-species">
-  <thead><tr><th>Species</th><th>Tier</th><th>Primer sites<br><span class="meta">critical / warning</span></th><th>Amplicons</th><th>Detected by the probe</th></tr></thead>
+  <thead><tr><th>Species</th><th>Tier</th><th>Primer sites, critical / warning</th><th>Amplicons</th><th>Detected by the probe</th></tr></thead>
   <tbody>
-  {% for x in ot.rows %}<tr><td>{{ x.species }}</td><td class="tier">{{ x.tier | tier_name }}</td><td class="num">{{ x.critical | n }} / {{ x.warning | n }}</td><td class="num">{{ x.amplicons | n }}<br><span class="meta">{{ x.records | n }} record{{ '' if x.records == 1 else 's' }}</span></td><td class="num">{% if x.detected %}{{ chip('likely_detected') }} {{ x.detected | n }}{% else %}0{% endif %}</td></tr>
+  {% for x in ot.rows %}<tr><td>{{ x.species }}</td><td class="tier">{{ x.tier | tier_name }}</td><td class="num">{{ x.critical | n }} / {{ x.warning | n }}</td><td class="num">{{ x.amplicons | n }}{% if x.records != x.amplicons %} <span class="meta">({{ x.records | n }} record{{ '' if x.records == 1 else 's' }})</span>{% endif %}</td><td class="num">{% if x.detected %}{{ chip('likely_detected') }} {{ x.detected | n }}{% else %}0{% endif %}</td></tr>
   {% endfor %}
   {% if ot.more %}<tr><td colspan="5" class="meta">{{ ot.more.species | n }} further species with {{ ot.more.amplicons | n }} amplicons, {{ ot.more.detected | n }} detected by the probe: Part B, "Predicted off-target amplicons".</td></tr>{% endif %}
   </tbody>

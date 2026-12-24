@@ -120,10 +120,7 @@ def test_report_and_summary_follow_the_axis(tmp_path):
         else:
             assert "genomes released 2023–2026" in row.scope
             # the cut genome GCA_5 is named among the undetermined, as in the rationale
-            assert (
-                "(1 undetermined, not counted, of which 1 with the region cut or hidden by N)"
-                in row.scope
-            )
+            assert "(1 undetermined, not counted: 1 cut or hidden by N)" in row.scope
             assert 'aria-label="By collection year' in html
             assert "The status uses the release panel" in html
 

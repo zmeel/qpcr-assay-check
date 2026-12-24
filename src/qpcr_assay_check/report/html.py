@@ -561,7 +561,14 @@ def _amplicon_line(spec: Any, f: Any) -> str:
     mismatch counts, ran to two lines). The full message opens Part B."""
     cls, what = _AMPLICON_LINE[f.kind]
     n = f.count or 0
-    first = next((a for a in spec.amplicons if a.tier == f.tier and a.classification == cls), None)
+    mine = [a for a in spec.amplicons if a.tier == f.tier and a.classification == cls]
+    # the example from the species with the most of them (second design review, 2026-12-24)
+    per_species = Counter(figures.species_name(a.organism or "unknown") for a in mine)
+    first = min(
+        mine,
+        key=lambda a: (-per_species[figures.species_name(a.organism or "unknown")], a.length),
+        default=None,
+    )
     text = f"{n:,} amplicon{'' if n == 1 else 's'} {what}"
     if first is not None:
         eg = "" if n == 1 else "e.g. "

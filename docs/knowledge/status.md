@@ -65,6 +65,12 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
 
 - Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
   step 1 (errors, colour, print) and step A (Part A per species) built.
+  - **Second review** ([review](../reviews/2026-12-24-report-design-review-2.md)): points 2,
+    4, 5 and 6 built.
+    - **Your decision:** 1 (a missed species as a finding) and 3 (Needs attention rows to
+      Part B).
+    - **2 sign-off pages on Campylobacter:** only if both the Needs attention rows and the
+      year figure leave Part A.
   - **Next, if wanted:** D and E, item by item.
   - **Check on the next Campylobacter run:** the length of Part A.
   - **Your decision:** shortening the "Detectable" rows and the table under the off-target map

@@ -12,6 +12,16 @@ a release's, that installation is the release, unchanged, wherever it runs.
 ## [Unreleased]
 
 ### Fixed
+- **Part A, from the second design review** (2026-12-24, points 2, 4, 5 and 6).
+  - **Shorter rows:** the Target detection and Coverage rows are shorter (the rest of the
+    coverage count is one number, detailed in Part B). In print, Scope and Result are wider.
+  - **Example amplicon:** the off-target status cell and the sign-off line name an amplicon of
+    the species the probe detects most, with that species' count.
+  - **Figures:** both Part A figures have a heading and a one-line caption. An unnamed species
+    ("Campylobacter sp.", also "uncultured") reads "species not named".
+  - **Off-target table:** one line per species.
+  - **Fonts:** the lead sentence and the findings list use the same face as the rest of
+    Part A.
 - **Report errors found by a design review** (2026-12-24, Campylobacter spp. record).
   - **Rationale status:** the first line of the inclusivity Rationale said "Status: No flags"
     under an Incomplete section; it now names the final status and how many are still to

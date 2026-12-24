@@ -269,3 +269,20 @@ Step A built next (the user: "Build step A"; decision
 
 Not built yet: steps D and E. Phone layout dropped (the user).
 
+## Second design review of the report (2026-12-24): what was taken up
+
+The user chose points 2, 4, 5 and 6 ("build the four fixes (2, 4, 5, 6)").
+
+- **2, sign-off on 3 pages:** shorter Target detection and Coverage rows, wider Scope and
+  Result columns in print, one line per off-target species.
+  - **Not reached:** 2 pages on the Campylobacter spp. record. A print check of the record of
+    2026-12-14, with the new Part A pieces at full size, gave 2 sign-off pages only when both
+    the "Needs attention" rows and the year figure leave Part A. Either alone: 3 pages.
+  - **Left to the user:** both are the user's decision (point 3 here; the first review's step
+    A).
+- **4, example amplicon:** taken from the species the probe detects most.
+- **5, figures:** headings, one-line captions, "species not named".
+- **6, fonts:** taken up.
+- **Not built:** 1 (missed species as a finding) and 3 (Needs attention rows to Part B) wait
+  on the user. Cutting (D) is not started.
+

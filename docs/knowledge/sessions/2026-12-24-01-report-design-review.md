@@ -47,6 +47,12 @@ generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
   Checked on the fixture with three species names: the sign-off stays on 2 pages and nothing
   is too wide. A real multi-species record waits on the user's next run.
 
+- **Second design review** ([review](../../reviews/2026-12-24-report-design-review-2.md)):
+  filed verbatim. The user chose points 2, 4, 5 and 6; built.
+  - **Print check:** the 2026-12-14 record with the new Part A pieces at full size. The
+    sign-off returns to 2 pages only if both the Needs attention rows and the year figure
+    leave Part A; that is the user's decision.
+
 # Related
 
 - [Report](../components/report.md)

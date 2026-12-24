@@ -8,6 +8,7 @@ was crossed, instead of one verdict word above a list of sentences.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
@@ -176,9 +177,21 @@ def _tier_rows(result: RunResult, cfg: Config, overview: list[Any]) -> list[Summ
             for f in spec.findings
             if f.severity in _SEVERITY and marker in f.message
         ]
+        tier_amps = [a for a in spec.amplicons if a.tier == t.tier]
+        # the example comes from the species with the most amplicons the probe detects (second
+        # design review, 2026-12-24: a species with 1 amplicon stood for 59 detected)
+        per_species = Counter(
+            figures.species_name(a.organism or "unknown")
+            for a in tier_amps
+            if a.classification == "likely_detected"
+        )
         amps = sorted(
-            (a for a in spec.amplicons if a.tier == t.tier),
-            key=lambda a: (a.classification != "likely_detected", a.length),
+            tier_amps,
+            key=lambda a: (
+                a.classification != "likely_detected",
+                -per_species.get(figures.species_name(a.organism or "unknown"), 0),
+                a.length,
+            ),
         )
         primer = [s for s in spec.sites if s.tier == t.tier and s.role != "probe"]
         crit = sum(s.level == "critical" for s in primer)
@@ -225,7 +238,12 @@ def _tier_rows(result: RunResult, cfg: Config, overview: list[Any]) -> list[Summ
             reason = "; ".join(gap_text(short, about) for short, about in gaps.items())
         elif amps:
             a = amps[0]
-            reason = f"amplicon {a.length} bp on {a.accession} ({a.organism or 'unknown'})"
+            n_sp = per_species.get(figures.species_name(a.organism or "unknown"), 0)
+            reason = (
+                f"amplicon {a.length} bp on {a.accession} ({a.organism or 'unknown'}"
+                + (f"; {n_sp:,} detected in this species" if n_sp > 1 else "")
+                + ")"
+            )
             if len(amps) > 1:
                 reason += f" and {len(amps) - 1:,} more"
         elif crit_no or warn_no:
@@ -287,13 +305,15 @@ def _undetermined_parts(w: FragmentWindow) -> str:
     parts = [
         f"{n:,} {label}"
         for n, label in (
-            (w.unassembled, "with copies possibly unassembled"),
+            (w.unassembled, "possibly unassembled"),
             (w.from_parts, "detectable from parts"),
-            (w.unjudged, "with the region cut or hidden by N"),
+            (w.unjudged, "cut or hidden by N"),
         )
         if n
     ]
-    return ", of which " + ", ".join(parts) if parts else ""
+    # short (second design review, 2026-12-24: the row's height pushed the sign-off to a third
+    # page); the full wording is in the rationale, Part B
+    return ": " + ", ".join(parts) if parts else ""
 
 
 def _inclusivity_row(result: RunResult, cfg: Config) -> SummaryRow:
@@ -408,19 +428,14 @@ def _coverage_row(result: RunResult) -> SummaryRow | None:
         return None
     what = "records" if c.source == "blast_partitioned" else "assemblies"
     scope = f"{c.listed_total:,} {what} listed by NCBI on {c.listed_at[:10]}"
+    # one count for the rest (second design review, 2026-12-24: the row pushed the sign-off to
+    # a third page); not found, cut, hidden by N and related regions apart: Part B
     parts = [f"{c.assessed_total:,} assessed", f"region found in {c.found:,}"]
-    if c.not_found:
-        parts.append(f"not found in {c.not_found:,}")
-    if c.masked:
-        parts.append(f"hidden by N in {c.masked:,}")
-    if c.contig_break:
-        parts.append(
-            f"cut by a {'record' if what == 'records' else 'contig'} end in {c.contig_break:,}"
-        )
+    rest = c.assessed_total - c.found
+    if rest > 0:
+        parts.append(f"{rest:,} without the whole region (Part B)")
     if c.unavailable:
         parts.append(f"{c.unavailable:,} could not be downloaded")
-    if c.related_only:
-        parts.append(f"only related regions (not the target) in {c.related_only:,}")
     if c.complete:
         level, reason = Verdict.PASS, ""
     else:
