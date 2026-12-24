@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from markupsafe import Markup
@@ -118,15 +119,102 @@ def _year_rows(result: RunResult, cfg: Config, axis: str) -> list[charts.YearRow
     return rows
 
 
+def _sum_counts(rows: list[charts.YearRow]) -> charts.Counts:
+    return charts.Counts(**{
+        k: sum(getattr(r.counts, k) for r in rows)
+        for k in ("detectable", "at_risk", "likely_failure", "deleted", "undetermined")
+    })  # fmt: skip
+
+
 def year_bars(result: RunResult, cfg: Config) -> Markup | None:
-    """Part A: the outcome per year on the status axis, the window bracketed (P2)."""
+    """Part A: the outcome per year on the status axis, the window bracketed (P2). Compact: the
+    years before the window are one bar (design review, 2026-12-24: twelve near-identical bars
+    in Part A; every year stays in Part B's figures)."""
     inc = result.inclusivity
-    if inc is None or window(result, cfg) is None:
+    w = window(result, cfg)
+    if inc is None or w is None:
         return None
     axis = "collection" if inc.status_axis == "collection" else "release"
-    return _markup(
-        charts.year_bars(_year_rows(result, cfg, axis), title=f"Outcome per {axis} year")
-    )
+    rows = _year_rows(result, cfg, axis)
+    undated = [r for r in rows if not r.label.isdigit() and not r.label.startswith("before ")]
+    earlier = [r for r in rows if r.label.startswith("before ")
+               or (r.label.isdigit() and int(r.label) < w.first)]  # fmt: skip
+    in_window = [r for r in rows if r.label.isdigit() and int(r.label) >= w.first]
+    if earlier:
+        undated.append(charts.YearRow(label=f"before {w.first}", counts=_sum_counts(earlier)))
+    return _markup(charts.year_bars([*undated, *in_window], title=f"Outcome per {axis} year"))
+
+
+_BINOMIAL = re.compile(r"^(?:Candidatus\s+)?([A-Z][a-z]+)\s+(sp\.|[a-z][a-z-]+)")
+
+
+def species_name(name: str) -> str:
+    """The species of an organism name: genus and epithet ("Campylobacter fetus subsp.
+    venerealis" -> "Campylobacter fetus", "Campylobacter sp. P0109" -> "Campylobacter sp."); a
+    name that is no binomial (a virus) without its strain in brackets."""
+    base = re.sub(r"\s*\(.*\)\s*$", "", name).strip()
+    m = _BINOMIAL.match(base)
+    return f"{m.group(1)} {m.group(2)}" if m else base
+
+
+def species_counts(result: RunResult, bulges: bool) -> list[tuple[str, charts.Counts]]:
+    """Every genome with the whole region, per species, by the outcome of its combination (all
+    years). Drafts possibly unassembled and genomes detectable only from parts (not counted)
+    are undetermined, shared over a combination's organisms by their counts, as in the
+    whole-fragment table."""
+    from .grouping import fragment_outcome
+
+    vs = result.variant_summary
+    if vs is None or not vs.fragments:
+        return []
+    out: dict[str, dict[str, int]] = {}
+    for f in vs.fragments:
+        outcome = fragment_outcome(f, bulges)[0] or "not classified"
+        key = {"detectable": "detectable", "at risk": "at_risk",
+               "likely failure": "likely_failure"}.get(outcome, "undetermined")  # fmt: skip
+        moved = getattr(f, "unassembled", 0) if key != "detectable" else 0
+        if not getattr(f, "from_parts_counted", True):
+            moved += getattr(f, "from_parts", 0)
+        orgs = [(n, c) for n, c in (f.organisms or [("unknown", f.count)])]
+        total = sum(c for _n, c in orgs) or 1
+        left = moved
+        for i, (name, c) in enumerate(sorted(orgs, key=lambda x: -x[1])):
+            share = left if i == len(orgs) - 1 else min(left, round(moved * c / total))
+            left -= share
+            row = out.setdefault(species_name(name), {})
+            row[key] = row.get(key, 0) + c - share
+            row["undetermined"] = row.get("undetermined", 0) + share
+    rows = [(sp, charts.Counts(**v)) for sp, v in out.items()]
+    return sorted(rows, key=lambda x: (-x[1].total, x[0]))
+
+
+SPECIES_SHOWN = 5  # the largest species always; others with missed genomes too, up to 10 rows
+
+
+def species_bars(result: RunResult, cfg: Config) -> Markup | None:
+    """Part A: detection per species (design review, 2026-12-24: "99.2% detectable" hid that
+    C. fetus and C. concisus are missed). Only when the genomes fall into two species or more;
+    the largest species, every species with 10 or more genomes not detected, the rest one bar."""
+    rows = species_counts(result, cfg.variants.homopolymer_bulges_detectable)
+    if len(rows) < 2:
+        return None
+    missed = [r for r in rows[SPECIES_SHOWN:] if r[1].at_risk + r[1].likely_failure >= 10]
+    shown = [*rows[:SPECIES_SHOWN], *missed][:10]
+    rest = [r for r in rows if r not in shown]
+    genera = {sp.split()[0] for sp, _c in shown}
+
+    def label(sp: str) -> str:
+        parts = sp.split()
+        return (
+            f"{parts[0][0]}. {' '.join(parts[1:])}" if len(genera) == 1 and len(parts) > 1 else sp
+        )
+
+    bars = [charts.YearRow(label=label(sp), counts=c) for sp, c in shown]
+    if rest:
+        others = _sum_counts([charts.YearRow("", c) for _s, c in rest])
+        bars.append(charts.YearRow(label=f"{len(rest)} other species", counts=others))
+    title = "Outcome per species" + (f" (genus {next(iter(genera))})" if len(genera) == 1 else "")
+    return _markup(charts.year_bars(bars, title=title))
 
 
 PANEL_W = 600  # two fit side by side on screen (user, 2026-11-26); stacked in print

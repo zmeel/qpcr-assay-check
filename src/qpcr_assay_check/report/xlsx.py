@@ -15,6 +15,7 @@ from ..results import RunResult
 from ..specificity.variants import group_off_target_sites
 from ..variants.exhaustive import channel_verdict, channels_shown
 from ..verdict import STATUS_LABEL
+from .figures import species_counts
 from .grouping import (
     amplicon_order,
     fragment_outcome,
@@ -384,6 +385,19 @@ def write_workbook(result: RunResult, path: Path, cfg: Config | None = None) -> 
             ],
             None,
         )  # fmt: skip
+        per_species = species_counts(result, bulges)
+        if per_species:
+            # the numbers of Part A's figure per species (design review, 2026-12-24)
+            _sheet(
+                wb,
+                "Detection per species",
+                ["Species", "Genomes with the whole region", "Detectable", "At risk",
+                 "Likely failure", "Undetermined", "Detectable (% of judged)"],
+                [[sp, c.total, c.detectable, c.at_risk, c.likely_failure, c.undetermined,
+                  round(100.0 * c.detectable / c.judged, 2) if c.judged else ""]
+                 for sp, c in per_species],
+                None,
+            )  # fmt: skip
         if vs.coverage is not None:
             c = vs.coverage
             _sheet(

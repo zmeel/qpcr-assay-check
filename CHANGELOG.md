@@ -36,6 +36,14 @@ a release's, that installation is the release, unchanged, wherever it runs.
   and "… could not be downloaded" (Campylobacter spp., 2026-12-09: "66535 of 166584").
 
 ### Added
+- **Part A per species** (design review, 2026-12-24, step A; decision
+  `docs/knowledge/decisions/2026-12-24-part-a-per-species.md`).
+  - **Detection per species:** one bar per species for every genome with the whole region,
+    shown when there are two species or more. Workbook sheet "Detection per species".
+  - **Off-target amplicons per species:** a table of the species with an amplicon (primer
+    sites, amplicons, detected by the probe), the probe's detections first, at most 5 rows.
+  - **Year figure:** Part A's year figure puts the years before the status window into one
+    bar.
 - **Example assay: N. gonorrhoeae RPA-LUNAS** (`docs/examples/neisseria_gonorrhoeae_rpa_lunas.yaml`;
   supplied by the user 2026-12-11; not checked against a publication). The oligos are exact in
   the supplied 211-nt reference (based on CP145052.1, WHO_F_2024).

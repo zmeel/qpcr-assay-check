@@ -38,6 +38,15 @@ generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
   - the two earlier decisions D touches;
   - from before: an assay file with the colleague's probe suggestion 2.
 
+- **Step A built** (the user: "Build step A";
+  [decision](../decisions/2026-12-24-part-a-per-species.md)):
+  - detection per species;
+  - off-target amplicons per species;
+  - a compact year figure in Part A.
+
+  Checked on the fixture with three species names: the sign-off stays on 2 pages and nothing
+  is too wide. A real multi-species record waits on the user's next run.
+
 # Related
 
 - [Report](../components/report.md)

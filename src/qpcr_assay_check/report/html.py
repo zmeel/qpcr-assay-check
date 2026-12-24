@@ -586,6 +586,35 @@ def alignment_pt(fragments: list[Any]) -> float | None:
     return max(5.4, round(6.5 * ALN_CHARS_FULL / chars, 1))
 
 
+OT_SPECIES_SHOWN = 5  # off-target species with an amplicon in Part A; the rest one line
+
+
+def offtarget_species(product_groups: list[Any], site_groups: list[Any]) -> dict[str, Any]:
+    """Part A: one row per off-target species with an amplicon, the probe's detections first,
+    with its primer sites (design review, 2026-12-24: the closest primer site named a species
+    with no amplicon, while those the probe detects did not stand out). Out-of-scope tiers
+    (information only) are left out."""
+    sites = {(g.tier, g.species): g for g in site_groups}
+    rows = []
+    for g in product_groups:
+        if g.tier == "out_of_scope":
+            continue
+        sg = sites.get((g.tier, g.species))
+        levels = sg.levels if sg is not None else {}
+        rows.append({"species": g.species, "tier": g.tier, "detected": g.n_detected,
+                     "amplicons": g.n_products, "records": len(g.records),
+                     "critical": levels.get("critical", 0),
+                     "warning": levels.get("warning", 0)})  # fmt: skip
+    rows.sort(key=lambda x: (-x["detected"], -x["amplicons"], x["species"]))
+    rest = rows[OT_SPECIES_SHOWN:]
+    more = (
+        {"species": len(rest), "amplicons": sum(x["amplicons"] for x in rest),
+         "detected": sum(x["detected"] for x in rest)}
+        if rest else None
+    )  # fmt: skip
+    return {"rows": rows[:OT_SPECIES_SHOWN], "more": more}
+
+
 def _variant_blast(result: RunResult) -> dict[str, int] | None:
     """The variant search's own BLAST, for the Methods (Part C review, 2026-11-27): with
     ``variants.source: blast_partitioned`` records longer than ``direct_scan_max_length`` are
@@ -794,6 +823,7 @@ def render_report(result: RunResult, cfg: Config) -> str:
             "window": figures.window_meter(result, cfg),
             "coverage": figures.coverage_steps(result, cfg),
             "years": figures.year_bars(result, cfg),
+            "species": figures.species_bars(result, cfg),
             **{f"tier:{t}": g for t, g in figures.site_glyphs(result, cfg).items()},
         }
     overview = spec_overview(spec, result.assay, rows_of_searches) if spec else []
@@ -819,6 +849,7 @@ def render_report(result: RunResult, cfg: Config) -> str:
         blast_sent=blast_split(spec.parameters.get("blast") or {})[0] if spec else [],
         blast_tool=blast_split(spec.parameters.get("blast") or {})[1] if spec else [],
         variant_blast=_variant_blast(result),
+        offtarget_species=offtarget_species(product_groups, site_groups),
         aln_pt=alignment_pt(vs.fragments) if vs and vs.fragments else None,
         scan_off=bool(spec) and NO_SCAN_LIMITATION in spec.limitations,
         no_scan_limitation=NO_SCAN_LIMITATION,

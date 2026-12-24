@@ -285,13 +285,17 @@ class YearRow:
     few: bool = False
 
 
-def year_bars(rows: list[YearRow], width: int = 640, title: str = "") -> str:
+def year_bars(
+    rows: list[YearRow], width: int = 640, title: str = "", left: int | None = None
+) -> str:
     """One 100% bar per year, split into the outcome classes, its count and named problem
     classes printed beside it; the status window bracketed; years with few judged genomes drawn
     pale and labelled. Undetermined genomes are a segment of their own, never hidden."""
     if not rows:
         return ""
-    row, left, right = 16, 104, 190
+    row, right = 16, 190
+    # room for the longest row label (species names are longer than years; 2026-12-24)
+    left = left or max(104, 12 + round(6.2 * max(len(r.label) for r in rows)))
     bar_w = width - left - right
     top = 18
     texts = []

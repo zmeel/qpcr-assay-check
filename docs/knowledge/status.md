@@ -64,9 +64,9 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
 # Next, waiting on the user
 
 - Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
-  step 1 (errors, colour, print) built.
-  - **Next, if wanted:** step A, the per-species detection and off-target figures in Part A;
-    then D and E, item by item.
+  step 1 (errors, colour, print) and step A (Part A per species) built.
+  - **Next, if wanted:** D and E, item by item.
+  - **Check on the next Campylobacter run:** the length of Part A.
   - **Your decision:** shortening the "Detectable" rows and the table under the off-target map
     reverses earlier decisions.
 - N. gonorrhoeae RPA-LUNAS (2026-12-11; [assay](assays/neisseria-gonorrhoeae-rpa-lunas.md)): example file

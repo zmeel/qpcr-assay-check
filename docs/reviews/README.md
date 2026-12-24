@@ -259,5 +259,12 @@ Built:
   - a heading takes 22 mm with it to the next page;
   - the run ID and hash print at text size.
 
-Not built yet: steps A, D and E. Phone layout dropped (the user).
+Step A built next (the user: "Build step A"; decision
+`docs/knowledge/decisions/2026-12-24-part-a-per-species.md`):
+- detection per species in Part A;
+- the off-target species with an amplicon, the probe's detections first;
+- a compact year figure, which stays in Part A, not Part B, because the status is computed
+  over its window.
+
+Not built yet: steps D and E. Phone layout dropped (the user).
 

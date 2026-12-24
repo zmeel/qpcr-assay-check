@@ -298,10 +298,25 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   </tbody>
 </table></div>
 <p class="legend-line">○ No flags, no limit crossed · △ Review, a review (WARN) limit was crossed · ▲ Exceeds limit, a FAIL limit was crossed · ◌ Incomplete or Not assessed: evidence is missing, which never counts as no flags. Limits: Part C, <a href="#limits">Limits applied</a>. Each row's evidence is in Part B. In the off-target rows, the small figure places the tier's closest primer site by its mismatches (across) and clean 3′ end (up) on the critical (cross-hatched) and warning (hatched) zones; its fill is the site's level.</p>
+{% if figures.species %}
+<figure>{{ figures.species }}<figcaption>Target detection per species: every {{ 'record' if nuc else 'genome' }} with the whole region, all years (not only the status window), by the outcome of its combination of sites; the count and the classes that are not detectable beside each bar. Every species: workbook, sheet "Detection per species".</figcaption></figure>
+{% endif %}
 {% if figures.years %}
-<figure>{{ figures.years }}<figcaption>Target detection per {{ 'collection' if r.inclusivity.status_axis == 'collection' else 'release' }} year: the share of {{ 'records' if nuc else 'genomes' }} with the region in each outcome, the count and the classes that are not detectable beside each bar; the status window is bracketed; years with fewer than {{ r.config.inclusivity.min_genomes_per_year | default(30) }} judged are pale ("few records") and not judged on their own. The same figure, with the other year axis beside it, opens Part B's inclusivity section; every count: workbook, sheet "Inclusivity".</figcaption></figure>
+<figure>{{ figures.years }}<figcaption>Target detection per {{ 'collection' if r.inclusivity.status_axis == 'collection' else 'release' }} year: the share of {{ 'records' if nuc else 'genomes' }} with the region in each outcome, the count and the classes that are not detectable beside each bar; the years before the status window as one bar, the window bracketed; years with fewer than {{ r.config.inclusivity.min_genomes_per_year | default(30) }} judged are pale ("few records") and not judged on their own. The same figure, with the other year axis beside it, opens Part B's inclusivity section; every count: workbook, sheet "Inclusivity".</figcaption></figure>
 {% endif %}
 
+{% if offtarget_species and offtarget_species.rows %}{% set ot = offtarget_species %}
+<h3>Off-target amplicons per species</h3>
+<div class="scroll"><table class="ot-species">
+  <thead><tr><th>Species</th><th>Tier</th><th>Primer sites<br><span class="meta">critical / warning</span></th><th>Amplicons</th><th>Detected by the probe</th></tr></thead>
+  <tbody>
+  {% for x in ot.rows %}<tr><td>{{ x.species }}</td><td class="tier">{{ x.tier | tier_name }}</td><td class="num">{{ x.critical | n }} / {{ x.warning | n }}</td><td class="num">{{ x.amplicons | n }}<br><span class="meta">{{ x.records | n }} record{{ '' if x.records == 1 else 's' }}</span></td><td class="num">{% if x.detected %}{{ chip('likely_detected') }} {{ x.detected | n }}{% else %}0{% endif %}</td></tr>
+  {% endfor %}
+  {% if ot.more %}<tr><td colspan="5" class="meta">{{ ot.more.species | n }} further species with {{ ot.more.amplicons | n }} amplicons, {{ ot.more.detected | n }} detected by the probe: Part B, "Predicted off-target amplicons".</td></tr>{% endif %}
+  </tbody>
+</table></div>
+<p class="meta">Every species with a predicted amplicon, those the probe detects first; primer sites: all off-target primer sites of the species at warning or critical level (design review, 2026-12-24). Sites without an amplicon in other species: Part B.</p>
+{% endif %}
 {% if oligo_totals %}
 <h3>Where the target differs from the oligos</h3>
 <p class="meta">{% for v, o, by_grade in oligo_totals %}{% if o.rows %}{% set alts = assay.by_role(o.role) %}<strong>{{ o.role | capitalize }}{% if alts | length == 1 and alts[0].name != o.role %} {{ alts[0].name }}{% endif %}</strong>: of {{ '{:,}'.format(v.total) }} records {{ '{:,}'.format(v.n_perfect) }} perfect{% for g in ['tolerated', 'at_risk', 'likely_failure', 'indeterminate'] if by_grade.get(g) %}, {{ '{:,}'.format(by_grade[g]) }} {{ g | replace('_', ' ') }}{% endfor %}{% if o.n_excluded_unmeasured %} ({{ o.n_excluded_unmeasured }} site(s) not fully re-aligned, left out){% endif %}. {% endif %}{% endfor %} {% if site_maps %}Base by base: <a href="#site-maps">site maps per oligo</a>, Part B.{% endif %}</p>
