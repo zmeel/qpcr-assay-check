@@ -12,6 +12,26 @@ a release's, that installation is the release, unchanged, wherever it runs.
 ## [Unreleased]
 
 ### Fixed
+- **Report errors found by a design review** (2026-12-24, Campylobacter spp. record).
+  - **Rationale status:** the first line of the inclusivity Rationale said "Status: No flags"
+    under an Incomplete section; it now names the final status and how many are still to
+    assess.
+  - **Rounding:** a share short of all printed as "100.0%" (165,284 of 165,355); now ">99.9%".
+  - **Copy counts:** the coverage table counts copies found, whole or cut by a contig end
+    (1,963); the copies table counts whole copies assessed (1,925). The labels now say so.
+  - **Cut-off label:** the Part A coverage figure cut off its longest label.
+  - **Separators:** counts in the template and in the inclusivity sentences have thousands
+    separators.
+- **Colour and print** (same review).
+  - **Status-window bar:** neutral grey instead of the "at risk" pattern.
+  - **No detectable copy and escapes:** a neutral grey, not the "at risk" pattern.
+  - **Detectable chips:** "detectable", "perfect" and "tolerated" are blue, as in the figures.
+  - **Contrast:** chip text at 4.5:1 or more (it was 4.4:1).
+  - **Print:**
+    - backgrounds print without the browser's background option (`print-color-adjust`);
+    - tier names stay whole;
+    - a heading no longer stands alone at a page foot;
+    - the run ID and hash print at text size.
 - **Thousands separators** in the inclusivity lines "N of M listed assemblies not assessed yet"
   and "… could not be downloaded" (Campylobacter spp., 2026-12-09: "66535 of 166584").
 

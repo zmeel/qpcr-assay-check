@@ -176,3 +176,36 @@ def test_cuts_of_one_tier_make_one_sign_off_line(tmp_path):
         "Specificity, Clinical organism list: Only the strongest alignments checked for "
         "Martineau2 (2,547) and Martineau (4,000) (max_sites_per_query); weaker ones not assessed"
     ]
+
+
+def test_errors_of_the_design_review_are_fixed(tmp_path):
+    """Design review, 2026-12-24 (Campylobacter spp. record of 2026-12-14)."""
+    from qpcr_assay_check.report import charts
+    from qpcr_assay_check.report.grouping import share
+
+    # short of all never reads 100.0%: 165,284 of 165,355 with 71 left
+    assert share(100.0 * 165_284 / 165_355) == ">99.9%" and share(100.0) == "100.0%"
+    assert share(99.94) == "99.9%"
+    # the coverage figure is wide enough for its longest line, and its window bar is neutral
+    svg = charts.coverage_steps([("listed", 166_713), ("assessed", 166_661)],
+                                ("collected 2023–2026", 44_596))  # fmt: skip
+    width = float(re.search(r'viewBox="0 0 ([\d.]+)', svg).group(1))
+    x = float(re.search(r'<text x="([\d.]+)"[^>]*>44,596 collected', svg).group(1))
+    assert width >= x + 5.4 * len("44,596 collected 2023–2026")
+    assert "q-risk" not in svg
+    # counts in the template carry thousands separators; the two copy counts are told apart
+    html = render_report(run_report_result(tmp_path), load_config())
+    assert "with more than one whole copy assessed" in html
+    css = html[html.index("<style>") : html.index("</style>")]
+    assert "print-color-adjust: exact" in css and "td.tier { overflow-wrap: normal;" in css
+    assert ".s-DET { background: #DCE8F5; color: #245A8C; }" in css
+    assert "--pass: #17674B;" in css and "--warn: #865200;" in css and "--fail: #A13232;" in css
+
+
+def test_counts_in_the_template_use_the_number_filter():
+    from importlib.resources import files
+
+    tpl = (files("qpcr_assay_check.report") / "templates" / "report.html.j2").read_text()
+    for count in ("cov.listed_total", "cov.found", "cc.genomes", "o.covered", "lv.genomes",
+                  "g.n_records", "ch.target_genomes"):  # fmt: skip
+        assert "{{ " + count + " }}" not in tpl, count

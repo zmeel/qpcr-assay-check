@@ -2,6 +2,7 @@
 
 What each working session did, newest first (the former progress log).
 
+* [Design review of the report: errors, colour and print](2026-12-24-01-report-design-review.md) - Session log of 2026-12-24.
 * [Locked package versions for the Docker image](2026-12-19-01-locked-image-packages.md) - Session log of 2026-12-19.
 * [N. gonorrhoeae RPA-LUNAS assay file](2026-12-11-01-neisseria-rpa-lunas.md) - Session log of 2026-12-11.
 * [Campylobacter spp.: the first live runs](2026-12-09-01-campylobacter-spp-first-runs.md) - Session log of 2026-12-09.

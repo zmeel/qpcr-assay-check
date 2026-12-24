@@ -156,6 +156,10 @@ def coverage_steps(
     row = 13
     body: list[str] = []
     bar_w = width - 118
+    # the figure grows to the right for its longest count line (design review, 2026-12-24:
+    # "44,596 collected 2023–2026" was cut off)
+    longest = max(len(f"{n:,} {name}") for name, n in [*steps, *([window] if window else [])])
+    width = max(width, bar_w + 8 + round(5.6 * longest))
     for i, (name, n) in enumerate(steps):
         y = i * row
         w = bar_w * n / top
@@ -171,7 +175,7 @@ def coverage_steps(
         y = h + 4
         w = bar_w * n / top
         body.append(
-            f'<rect x="0" y="{y + 2}" width="{w:.1f}" height="{row - 4}" fill="url(#q-risk)" '
+            f'<rect x="0" y="{y + 2}" width="{w:.1f}" height="{row - 4}" fill="#D9E1E8" '
             f'stroke="#5B7C99" stroke-width="0.8"><title>{escape(name)}: {n:,}</title></rect>'
             f'<text x="{bar_w + 4}" y="{y + 10}" fill="{INK}" font-size="9.5">{n:,} '
             f"{escape(name)}</text>"

@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-12-14T12:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -63,6 +63,12 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
 
 # Next, waiting on the user
 
+- Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
+  step 1 (errors, colour, print) built.
+  - **Next, if wanted:** step A, the per-species detection and off-target figures in Part A;
+    then D and E, item by item.
+  - **Your decision:** shortening the "Detectable" rows and the table under the off-target map
+    reverses earlier decisions.
 - N. gonorrhoeae RPA-LUNAS (2026-12-11; [assay](assays/neisseria-gonorrhoeae-rpa-lunas.md)): example file
   built, as a sequence check only: A1' is a Cas9 sgRNA target site, not a probe; ignore the
   TaqMan classes and limits. Open: the second sgRNA, and whether A1' includes the PAM. No live

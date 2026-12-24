@@ -155,7 +155,7 @@ def test_summary_findings_said_in_the_products_paragraph_are_not_listed_again(tm
     spec = _spec(result, [*FINDINGS, *said]).model_copy(update={"n_primer_only": 2174})
     html = render_report(result.model_copy(update={"specificity": spec}), load_config())
     assert "2174 primer site(s) at warning or critical level" not in html
-    assert "2174 primer site(s) that can prime formed no amplicon." in html  # the paragraph
+    assert "2,174 primer site(s) that can prime formed no amplicon." in html  # the paragraph
 
 
 def test_the_product_table_names_the_tier_and_the_probe_signal_in_words():
@@ -166,7 +166,7 @@ def test_the_product_table_names_the_tier_and_the_probe_signal_in_words():
     assert env.filters["tier_name"]("custom") == "Custom"
     src = env.loader.get_source(env, "report.html.j2")[0]
     assert "'amplified_not_detected': 'amplified, not detected'" in src
-    assert "<td>{{ g.tier | tier_name }}</td>" in src
+    assert '<td class="tier">{{ g.tier | tier_name }}</td>' in src
 
 
 def test_the_table_and_the_part_a_glyph_pick_the_same_site_on_a_tie(tmp_path):

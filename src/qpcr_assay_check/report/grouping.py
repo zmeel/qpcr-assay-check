@@ -209,13 +209,16 @@ class HiddenSites:
 def share(value: float) -> str:
     """A percentage as the bars compare it (user and advisor, 2026-11-27: 154 of 176,383 records
     printed as "0.1%", so a row "at 0.1%" sat below a 0.1% bar): from 1% one decimal, below it
-    two significant digits, below 0.001% "<0.001%"."""
+    two significant digits, below 0.001% "<0.001%". Short of all never prints as 100.0%
+    (design review, 2026-12-24: "165284 (100.0%)" above 71 genomes without the site)."""
     if value <= 0:
         return "0%"
     if value < 0.001:
         return "<0.001%"
     if value < 1:
         return f"{value:.2g}%"
+    if value < 100 and f"{value:.1f}" == "100.0":
+        return ">99.9%"
     return f"{value:.1f}%"
 
 

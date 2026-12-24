@@ -39,7 +39,12 @@ def test_the_coverage_steps_draw_the_window_apart():
     svg = charts.coverage_steps(
         [("listed", 618), ("region found", 614)], ("released 2023–2026", 223)
     )
-    assert "223 released 2023–2026" in svg and "url(#q-risk)" in svg and "judged, window" not in svg
+    assert (
+        "223 released 2023–2026" in svg
+        and "url(#q-risk)" not in svg
+        and "judged, window" not in svg
+    )
+    assert 'fill="#D9E1E8"' in svg  # neutral, not the "at risk" pattern (design review, 2026-12-24)
 
 
 def test_plain_tier_names_replace_configuration_keys():

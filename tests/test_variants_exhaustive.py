@@ -505,6 +505,11 @@ def test_unfinished_coverage_keeps_inclusivity_incomplete(tmp_path):
     )  # fmt: skip
     assert result.inclusivity.verdict is Verdict.INCOMPLETE
     assert "not assessed yet" in result.inclusivity.rationale[-1]
+    # the first line names the status the section ends with (design review, 2026-12-24:
+    # "Status: No flags" under an Incomplete section)
+    first = result.inclusivity.rationale[0]
+    assert "Status: No flags." not in first
+    assert "Status: Incomplete (no limit crossed in the assemblies assessed so far;" in first
 
 
 def test_detection_is_shown_per_assembly_level(tmp_path):

@@ -1394,23 +1394,23 @@ def _collection_line(
         if not apart:
             return []
         return [
-            f"Left out of the status by collection year: {apart} of {total} {unit} released "
+            f"Left out of the status by collection year: {apart:,} of {total:,} {unit} released "
             f"{axis.first_year}-{axis.last_year} with the region "
             f"({100.0 * apart / total:.1f}%) have no collection year to place them by "
-            f"({axis.undated.with_region} without a usable date"
-            + (f", {axis.not_read.with_region} not read yet" if axis.not_read.with_region else "")
+            f"({axis.undated.with_region:,} without a usable date"
+            + (f", {axis.not_read.with_region:,} not read yet" if axis.not_read.with_region else "")
             + "); they are in the table by collection year and in the figures by release year."
         ]
     if not total or not (axis.earlier.with_region or axis.undated.with_region):
         return []
     line = (
-        f"By collection date (information only; the status uses the release year): of {total} "
+        f"By collection date (information only; the status uses the release year): of {total:,} "
         f"{unit} released {axis.first_year}-{axis.last_year} with the region, "
-        f"{axis.earlier.with_region} were collected before {axis.first_year} and "
-        f"{axis.undated.with_region} carry no usable collection date"
+        f"{axis.earlier.with_region:,} were collected before {axis.first_year} and "
+        f"{axis.undated.with_region:,} carry no usable collection date"
     )
     if axis.not_read.with_region:
-        line += f"; for {axis.not_read.with_region} it was not read yet"
+        line += f"; for {axis.not_read.with_region:,} it was not read yet"
     return [line + "."]
 
 
@@ -1481,9 +1481,9 @@ def fragment_verdict(
         return (
             Verdict.INCOMPLETE,
             [
-                f"Too few recent genomes to judge: {n} with the target region {done} {span} "
+                f"Too few recent genomes to judge: {n:,} with the target region {done} {span} "
                 + (
-                    f"({w.possible_deletion} of them without the region where it should be) "
+                    f"({w.possible_deletion:,} of them without the region where it should be) "
                     if w.possible_deletion
                     else ""
                 )  # fmt: skip
@@ -1497,14 +1497,18 @@ def fragment_verdict(
     lines = [
         f"Whole fragment, genomes {done} {span}: {pct:.1f}% detectable (perfect or "
         f"tolerated), {100.0 * (det + risk) / n:.1f}% including at risk, "
-        f"{100.0 * fail / n:.1f}% likely failure, of {n} genomes with the target region "
-        f"(undetermined, not counted: {undet}"
-        + (f", of which {w.unassembled} with copies possibly unassembled" if w.unassembled else "")
-        + (f", {w.from_parts} detectable from parts" if w.from_parts else "")
-        + (f", {w.unjudged} with the region cut or hidden by N" if w.unjudged else "")
+        f"{100.0 * fail / n:.1f}% likely failure, of {n:,} genomes with the target region "
+        f"(undetermined, not counted: {undet:,}"
+        + (
+            f", of which {w.unassembled:,} with copies possibly unassembled"
+            if w.unassembled
+            else ""
+        )
+        + (f", {w.from_parts:,} detectable from parts" if w.from_parts else "")
+        + (f", {w.unjudged:,} with the region cut or hidden by N" if w.unjudged else "")
         + ")"
         + (
-            f"; {w.possible_deletion} without the region where it should be (possible deletions:"
+            f"; {w.possible_deletion:,} without the region where it should be (possible deletions:"
             " a complete assembly, or the sequence on both sides of the region) are counted as"
             " likely failure"
             if w.possible_deletion
@@ -1685,8 +1689,8 @@ def exhaustive_inclusivity(
         if rw is not None and rw.percent is not None:
             rationale.append(
                 f"By release year (information only; the status uses the collection year): "
-                f"{rw.percent:.1f}% detectable of {rw.n} {unit} released {rw.first}-{rw.last} "
-                f"(undetermined, not counted: {rw.undetermined})."
+                f"{rw.percent:.1f}% detectable of {rw.n:,} {unit} released {rw.first}-{rw.last} "
+                f"(undetermined, not counted: {rw.undetermined:,})."
             )
     rationale += _collection_line(collection, unit, axis)
     w = fragment_window(status_rows, cfg.inclusivity.verdict_window_years, window_end)
@@ -1711,16 +1715,16 @@ def exhaustive_inclusivity(
             else "records",
         )  # fmt: skip
     rationale += [
-        f"{y.year}: {y.listed} "
+        f"{y.year}: {y.listed:,} "
         + (
             f"assembl{'y' if y.listed == 1 else 'ies'}"
             if source == "datasets"
             else f"record{'' if y.listed == 1 else 's'}"
         )
         + " listed, "
-        f"{y.assessed} assessed so far"
+        f"{y.assessed:,} assessed so far"
         + (
-            f", {y.unavailable} could not be downloaded after repeated attempts"
+            f", {y.unavailable:,} could not be downloaded after repeated attempts"
             if y.unavailable
             else ""
         )
@@ -2208,10 +2212,10 @@ def run_exhaustive(
             else ("records", "record", "Records")
         )  # fmt: skip
         inclusivity.rationale.append(
-            f"{missing} of {len(items)} assessed {unit} are not in the counts above: "
-            f"the target region was not found in {coverage.not_found}"
+            f"{missing:,} of {len(items):,} assessed {unit} are not in the counts above: "
+            f"the target region was not found in {coverage.not_found:,}"
             + (
-                f" and only resembled by related regions in {coverage.related_only}"
+                f" and only resembled by related regions in {coverage.related_only:,}"
                 if coverage.related_only
                 else ""
             )

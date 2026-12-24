@@ -28,7 +28,7 @@ from .taxonomy.plan import OrganismListResolution
 from .taxonomy.rollup import TaxonCount
 from .variants.exhaustive import channel_verdict, channels_shown
 from .variants.models import ExhaustiveCoverage
-from .verdict import REVIEW_STATUS, Verdict, combine, exit_code, verdict_from_status
+from .verdict import REVIEW_STATUS, STATUS_LABEL, Verdict, combine, exit_code, verdict_from_status
 
 log = logging.getLogger(__name__)
 
@@ -333,8 +333,18 @@ def evaluate(
                 f"than {c.unavailable_limit_percent:g}% (inclusivity.max_undetermined_percent): "
                 f"{tail}"
             )
+        rationale = list(inclusivity.rationale)
+        old = f" Status: {STATUS_LABEL[inclusivity.verdict]}."
+        if verdict is not inclusivity.verdict and rationale and rationale[0].endswith(old):
+            # the first line names the status the section ends with, not the one before the
+            # coverage was taken into account (design review, 2026-12-24: "Status: No flags"
+            # under an Incomplete section)
+            rationale[0] = rationale[0][: -len(old)] + (
+                f" Status: {STATUS_LABEL[verdict]} (no limit crossed in the {what} assessed "
+                f"so far; {max(left, 0):,} still to assess)."
+            )
         inclusivity = inclusivity.model_copy(
-            update={"verdict": verdict, "rationale": [*inclusivity.rationale, *lines]}
+            update={"verdict": verdict, "rationale": [*rationale, *lines]}
         )
     if inclusivity is not None:
         note = (
@@ -389,9 +399,9 @@ def evaluate(
     if variant_coverage is not None and not variant_coverage.complete:
         c = variant_coverage
         findings.append(
-            f"Variant analysis: {c.assessed_total} of {c.listed_total} "
+            f"Variant analysis: {c.assessed_total:,} of {c.listed_total:,} "
             f"{'Nucleotide records' if c.source == 'blast_partitioned' else 'genome assemblies'} "
-            f"of the target assessed so far (at most {c.budget_per_run} new ones per run, newest "
+            f"of the target assessed so far (at most {c.budget_per_run:,} new ones per run, newest "
             "first). "
             "Run again to continue; the variant tables and inclusivity cover only the assessed "
             f"{'records' if c.source == 'blast_partitioned' else 'assemblies'} until then."

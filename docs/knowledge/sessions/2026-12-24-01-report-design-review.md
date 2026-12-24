@@ -1,0 +1,43 @@
+---
+type: Session
+title: "Design review of the report: errors, colour and print"
+description: "Session log of 2026-12-24."
+tags: [session]
+session_date: 2026-12-24
+session_label: "2026-12-24"
+generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
+---
+
+# 2026-12-24: design review of the report, step 1
+
+- **The review.** At the user's request, a separate session analysed the report as a graphic
+  designer and sent the analysis here
+  ([review](../../reviews/2026-12-24-report-design-review.md)). It covered:
+  - A: two figures per species;
+  - B: errors;
+  - C: colour and print;
+  - D: cutting;
+  - E: typography.
+- **Checked before building:** the four errors were confirmed in the user's report of
+  2026-12-14.
+  - The 1,963 and 1,925 copy counts are both right: copies found, whole or cut (coverage),
+    against whole copies assessed (copies table).
+  - The status contradiction came from the pipeline, which made the section Incomplete after
+    the Rationale sentence had been written.
+- **Built** (the user: "Start with errors, colour and print. Phone layout is irrelevant"):
+  steps B and C, as listed in the reviews README and the CHANGELOG.
+- **Checked:**
+  - the new stylesheet in the user's Campylobacter report: 19 A4 pages instead of 18;
+  - no page ends on a heading, which costs the extra page;
+  - "Near neighbours" stays whole, chips print with their background, and no table is wider
+    than the page;
+  - ruff, ruff format and `pytest -m "not live"` pass.
+- **Open, for the user:**
+  - step A, the per-species figures;
+  - D and E, item by item;
+  - the two earlier decisions D touches;
+  - from before: an assay file with the colleague's probe suggestion 2.
+
+# Related
+
+- [Report](../components/report.md)

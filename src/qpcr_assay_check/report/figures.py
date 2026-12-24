@@ -14,6 +14,10 @@ from ..specificity.closest import closest_key, drawable_primer_site
 from . import charts
 from .grouping import amplicon_order
 
+#: genomes without a detectable copy: a class-neutral grey, not the "at risk" pattern, as they
+#: may be at risk or likely failure (design review, 2026-12-24)
+NO_COPY = "#7A8794"
+
 
 def _markup(svg: str) -> Markup | None:
     return Markup(svg) if svg else None  # noqa: S704 - SVG from numbers, names escaped
@@ -385,7 +389,7 @@ def coverage_accounting(result: RunResult) -> Markup | None:
             bars.append(charts.AcctBar(
                 label, [("#2F6FA8", cc.genomes - none - und, "detectable copy"),
                         ("url(#q-und)", und, "undetermined"),
-                        ("url(#q-risk)", none, "no detectable copy")],
+                        (NO_COPY, none, "no detectable copy")],
                 f"{cc.genomes - none - und:,} · {none:,} without" + (f" · {und:,} undetermined"
                                                                      if und else ""),
                 gap_before=first,
@@ -395,7 +399,7 @@ def coverage_accounting(result: RunResult) -> Markup | None:
         bars.append(charts.AcctBar(
             "whole fragment", [("#2F6FA8", cc.with_detectable_copy, "detectable copy"),
                                ("url(#q-und)", und, "undetermined"),
-                               ("url(#q-risk)", cc.escapes, "escapes")],
+                               (NO_COPY, cc.escapes, "escapes")],
             f"{cc.with_detectable_copy:,} · {cc.escapes:,} escapes"
             + (f" · {und:,} undetermined" if und else ""),
         ))  # fmt: skip

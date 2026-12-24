@@ -13,6 +13,7 @@ decisions: this file records how they compare and what was taken up.
 | `2026-11-27-needs-attention-cutoff-advisor.md` | the report advisor, on a cut-off for the Needs-attention table (influenza A record of 2026-11-26) | 2026-11-27 |
 | `2026-11-27-part-c-advisor.md` | the report advisor, on shortening Part C and using the page width (influenza A record of 2026-11-27 09:20Z) | 2026-11-27 |
 | `2026-12-09-c-fetus-advisor.md` | the advisor, on making the Campylobacter spp. PCR detect C. fetus (record of 2026-12-09) | 2026-12-09 |
+| `2026-12-24-report-design-review.md` | a graphic-design analysis of the report, from a separate session at the user's request (Campylobacter spp. record of 2026-12-14; in Dutch) | 2026-12-24 |
 | `2026-11-26-code-review-redundancy.md` | independent senior Python code reviewer, redundant code across the repository | 2026-11-26 |
 | `2026-11-25-report-advisor-round3.md` | the same advisor, on the latest report changes, further simplifications and figures (HSV-1 record of 13:33Z) | 2026-11-25 |
 | `2026-11-20-tiers-advisor.md` | independent advisor (molecular diagnostics, in silico qPCR evaluation, scientific software), the off-target search tiers | 2026-11-20 |
@@ -233,3 +234,30 @@ The user: "Yes build as recommended". Everything was built: the listing rule, th
 the workbook column, the bar for the site-variant lines, the `report.needs_attention`
 setting, the two-digit shares and the five Part A layout fixes (decision
 `docs/knowledge/decisions/2026-11-27-needs-attention-cutoff.md`).
+
+## Design review of the report (2026-12-24): what was taken up
+
+The user chose step 1 first ("Start with errors, colour and print. Phone layout is irrelevant").
+Built:
+
+- **Errors (B):**
+  - the Rationale's first line now names the section's final status;
+  - "100.0%" is no longer printed short of all (">99.9%");
+  - the two copy counts are labelled apart: copies found, whole or cut, against whole copies
+    assessed;
+  - the coverage figure's label is no longer cut off;
+  - counts have thousands separators in the template and in the inclusivity sentences.
+- **Colour (C):**
+  - the status-window bar is neutral grey;
+  - "no detectable copy" and "escapes" are a neutral grey, not the "at risk" pattern. They are
+    not split by class: the copy counts do not carry the class;
+  - "detectable", "perfect" and "tolerated" chips are blue, as in the figures;
+  - the chip text reaches 4.5:1 or more.
+- **Print (C):**
+  - `print-color-adjust: exact`;
+  - tier names stay whole;
+  - a heading takes 22 mm with it to the next page;
+  - the run ID and hash print at text size.
+
+Not built yet: steps A, D and E. Phone layout dropped (the user).
+
