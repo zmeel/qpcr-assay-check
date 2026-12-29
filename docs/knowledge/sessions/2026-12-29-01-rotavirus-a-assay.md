@@ -35,6 +35,13 @@ sources:
   - the species figure and sheet only when at least 90% of the genomes carry a binomial
     name.
 
+- **Second run** (20261229T130837Z, NAS on d2f9414, so without the three settings):
+  - the exclusion worked: near neighbours no amplicon, 7 relevant hits;
+  - Part A's new layout: sign-off on 2 pages.
+  - **Gap found:** the reason for the exclusion reached only the command line. The report's
+    Searches table now shows what each tier was searched without, and every entry with its
+    reason.
+
 # Related
 
 - [Assay page](../assays/rotavirus-a-nsp3.md)

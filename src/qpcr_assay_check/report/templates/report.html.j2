@@ -766,12 +766,13 @@ table.c3 tr.hl td, table.c3 tr.hl th { background: var(--paper); }
   <thead><tr><th>Tier</th><th>Taxa (NCBI taxonomy ID)</th><th>Searches</th><th>Complete</th><th>RIDs</th></tr></thead>
   <tbody>
   {% for t in search_rows %}
-  <tr><td class="tier">{{ t.tier | tier_name }}</td><td>{{ t.taxids[:5] | map('taxon') | join(', ') }}{% if t.taxids | length > 5 %} <details class="more"><summary>+{{ t.taxids | length - 5 }} more</summary>{{ t.taxids[5:] | map('taxon') | join(', ') }}</details>{% endif %}{% if t.tier == 'target' and assay.target.excluded_taxids %} <details class="more"><summary>excluding {{ assay.target.excluded_taxids | length }} taxa</summary>{{ assay.target.excluded_taxids | map('taxon') | join(', ') }}</details>{% endif %}</td><td class="num">{{ t.n }}</td>
+  <tr><td class="tier">{{ t.tier | tier_name }}</td><td>{{ t.taxids[:5] | map('taxon') | join(', ') }}{% if t.taxids | length > 5 %} <details class="more"><summary>+{{ t.taxids | length - 5 }} more</summary>{{ t.taxids[5:] | map('taxon') | join(', ') }}</details>{% endif %}{% if t.without %}<br><span class="meta">searched without {{ t.without | map('taxon') | join(', ') }}</span>{% endif %}{% if t.tier == 'target' and assay.target.excluded_taxids %} <details class="more"><summary>excluding {{ assay.target.excluded_taxids | length }} taxa</summary>{{ assay.target.excluded_taxids | map('taxon') | join(', ') }}</details>{% endif %}</td><td class="num">{{ t.n }}</td>
     <td>{% if t.tier == 'target' %}<span class="meta">not used for specificity{% if r.inclusivity and r.inclusivity.exhaustive %}; inclusivity and variants use every record of the target{% endif %}</span>{% elif t.saturated or (spec.counts | selectattr('tier', 'equalto', t.tier) | selectattr('truncated') | list) %}no: {{ ((t.saturated + (spec.counts | selectattr('tier', 'equalto', t.tier) | selectattr('truncated') | map(attribute='query') | list)) | unique | list) | join(', ') }}{% else %}yes{% endif %}</td>
     <td class="num">{% for rid, day in t.rids %}{{ rid }}{% if day %} <span class="meta">{{ day }}</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
   {% endfor %}
   </tbody>
 </table></div>
+{% if assay.off_target_exclude %}<p class="meta"><strong>Left out of every off-target search</strong> (assay, off_target_exclude):{% for x in assay.off_target_exclude %} {{ x.name or 'taxon' }} ({{ x.taxid }}): {{ x.reason | ncbi }}{% if not loop.last %};{% endif %}{% endfor %}</p>{% endif %}
 <p class="meta">Complete: every relevant alignment of every oligo was assessed (no full hit list, nothing cut at max_sites_per_query). RIDs are NCBI's search IDs, with the day they were issued; NCBI keeps results for about 36 hours, so they record provenance rather than live links.</p>
 <h3>What the searches could report</h3>
 {% set fs = floor_sum %}

@@ -80,9 +80,9 @@ class OffTargetExclusion(BaseModel):
     """A taxon left out of every off-target search, with the reason (rotavirus A, 2026-12-29:
     NCBI files rotavirus A records named "Porcine rotavirus" (10913) under rotavirus C, so the
     rotavirus C near-neighbour search found 29 "off-target" amplicons that are the target).
-    A tier taxon that contains it is searched with ``NOT`` it; the report names it and the
-    reason. Its records are not assessed at all: for records filed under the wrong taxon, not
-    to hide a real cross-reaction."""
+    A tier taxon that contains it is searched with ``NOT`` it; the report's Searches table
+    names it and the reason. Its records are not assessed at all: for records filed under the
+    wrong taxon, not to hide a real cross-reaction."""
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 

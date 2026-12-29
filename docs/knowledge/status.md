@@ -68,7 +68,9 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
   rotavirus C; left out with the new `off_target_exclude`.
   - **Also applied:** status by release year; higher hit limits and smaller searches for the
     clinical organism list; no species figure when the names are not species.
-  - **Next:** rerun after `git pull` and `scripts/build_gui.sh`.
+  - **Second run** (code d2f9414): the exclusion worked; the sign-off is on 2 pages.
+  - **Next:** rerun after `git pull` and `scripts/build_gui.sh`; the NAS lacked the three
+    settings and the report's note on the exclusion.
 - Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
   step 1 (errors, colour, print) and step A (Part A per species) built.
   - **Second review** ([review](../reviews/2026-12-24-report-design-review-2.md)): points 2,

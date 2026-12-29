@@ -50,6 +50,11 @@ ordinary T, and annealing at 60 C. No publication was given.[^assay-file]
   - at most 4 taxa per BLAST search, because the clinical organism list's hit list was full.
 
   Report: no species figure, because the record names are not species.
+- **Second run** (20261229T130837Z, code d2f9414, before the three settings):
+  - near neighbours: no amplicon and No flags, 7 relevant hits;
+  - overall Incomplete, from Exceeds limit;
+  - sign-off on 2 A4 pages, 15 pages in all;
+  - the record did not yet name the exclusion; fixed in the report.
 - **Detection, all years:** 91.1% of 2,354 records detectable, 5.3% at risk, 1.8% likely
   failure. Inclusivity was Incomplete: 95 records collected 2023-2026, 100 needed.
 

@@ -493,7 +493,8 @@ Notes:
 - `near_neighbour_taxids` and `exclusion_taxids` define the near-neighbour search tier of `search`.
 - `off_target_exclude` lists taxa left out of every off-target search, each with a `reason`
   (and optionally a `name`). A tier taxon that contains one is searched with `NOT` it, and the
-  report's tier notes name it with its reason. It is meant for records NCBI files under the
+  report's "Searches" table shows what each tier was searched without, and lists every entry
+  with its reason. It is meant for records NCBI files under the
   wrong taxon: for rotavirus A, the organism name "Porcine rotavirus" (10913) sits under
   rotavirus C but holds rotavirus A records. Never use it to hide a real cross-reaction.
   They must lie outside the target (checked by NCBI lineage before a search); a taxon inside the

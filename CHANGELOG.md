@@ -12,6 +12,10 @@ a release's, that installation is the release, unchanged, wherever it runs.
 ## [Unreleased]
 
 ### Fixed
+- **The record now says what a search left out.** The "Searches" table names, per tier, the
+  taxa it was searched without, and lists each `off_target_exclude` entry with its reason.
+  Before, the reason reached only the command-line output: the rotavirus A run of 2026-12-29
+  left 10913 out without saying so.
 - **Part A, from the second design review** (2026-12-24, points 2, 4, 5 and 6).
   - **Shorter rows:** the Target detection and Coverage rows are shorter (the rest of the
     coverage count is one number, detailed in Part B). In print, Scope and Result are wider.
@@ -48,8 +52,8 @@ a release's, that installation is the release, unchanged, wherever it runs.
 ### Added
 - **`off_target_exclude` in the assay file** (user, 2026-12-29: "Build code exclusion").
   - **What it does:** lists taxa left out of every off-target search, each with a reason. A
-    tier taxon that contains one is searched with `NOT` it, and the tier notes name it with
-    its reason.
+    tier taxon that contains one is searched with `NOT` it. The report's "Searches" table shows
+    what each tier was searched without, and lists every entry with its reason.
   - **Safeguards:** a taxon listed both here and in a tier is refused. One inside no searched
     taxon gets a "no effect" note.
   - **Why:** for records NCBI files under the wrong taxon. In the rotavirus A run, "Porcine

@@ -716,6 +716,7 @@ def _search_rows(spec: Any) -> list[dict[str, Any]]:
             r["tier"],
             {
                 "tier": r["tier"], "taxids": [], "rids": [], "hits": {}, "saturated": [], "n": 0,
+                "without": [],
                 "descriptions": 0, "in_requested": 0, "other": 0, "no_taxid": 0,
             },
         )  # fmt: skip
@@ -727,6 +728,12 @@ def _search_rows(spec: Any) -> list[dict[str, Any]]:
             t["no_taxid"] += res["n_without_taxid"]
         t["n"] += 1
         t["taxids"] += [x for x in r["taxids"] if x not in t["taxids"]]
+        # the taxa this search left out (" NOT (...)"): the target, a more specific tier's
+        # taxa, or the assay's off_target_exclude (rotavirus A, 2026-12-29)
+        q = r.get("entrez_query") or ""
+        if " NOT " in q:
+            gone = [int(x) for x in re.findall(r"txid(\d+)", q.split(" NOT ", 1)[1])]
+            t["without"] += [x for x in gone if x not in t["without"]]
         if r.get("rid"):
             t["rids"].append((r["rid"], (r.get("submitted_at") or "")[:10]))
         for label, n in r["n_hits"].items():

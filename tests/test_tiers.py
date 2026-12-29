@@ -111,3 +111,23 @@ def test_a_tier_is_split_into_balanced_searches():
     assert [len(c) for c in _chunks(list(range(41)), 20)] == [14, 14, 13]
     assert _chunks([], 20) == [] and _chunks([5], 20) == [[5]]
     assert sum(_chunks(list(range(23)), 20), []) == list(range(23))
+
+
+def test_the_report_names_what_a_search_left_out_and_why(tmp_path):
+    """Rotavirus A, 2026-12-29: the run left 10913 out, but the record did not say so."""
+    from qpcr_assay_check.report.html import render_report
+
+    from .test_multi_copy import run_report_result
+
+    result = run_report_result(tmp_path)
+    reason = "rotavirus A records filed under rotavirus C"
+    assay = result.assay.model_copy(update={"off_target_exclude": [
+        {"taxid": MISFILED, "name": "Porcine rotavirus", "reason": reason}]})  # fmt: skip
+    search = {"tier": "near_neighbours", "label": "near", "taxids": [SIBLING], "key": "k",
+              "entrez_query": f"(txid{SIBLING}[ORGN] NOT (txid{MISFILED}[ORGN]))",
+              "rid": "RID1", "state": "READY", "n_hits": {"F": 1}, "saturation": []}  # fmt: skip
+    spec = result.specificity.model_copy(update={"searches": [search]})
+    html = render_report(result.model_copy(update={"assay": assay, "specificity": spec}),
+                         load_config())  # fmt: skip
+    assert "searched without" in html and f"{MISFILED}" in html
+    assert "Left out of every off-target search" in html and reason in html
