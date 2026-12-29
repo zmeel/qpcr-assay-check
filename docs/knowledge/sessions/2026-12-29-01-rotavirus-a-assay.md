@@ -28,10 +28,12 @@ sources:
   - **Fix:** the user chose "Build code exclusion". New assay field `off_target_exclude`; the
     rotavirus file leaves 10913 out. Checked with live NCBI lineages: rotavirus C is searched
     NOT txid10913.
-- **Still open, proposed:**
-  - inclusivity by release year (only 95 records collected 2023-2026);
-  - higher hit limits for the clinical organism list;
-  - no species figure for a single-species virus target.
+- **Then all three proposals** (the user: "Apply all three"):
+  - status by release year in the rotavirus file;
+  - `max_sites_per_query` 6,000 and at most 4 taxa per search; `hitlist_size` stays, its
+    maximum being unverified;
+  - the species figure and sheet only when at least 90% of the genomes carry a binomial
+    name.
 
 # Related
 

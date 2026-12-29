@@ -59,6 +59,13 @@ Part A. The user: "Move both to Part B".
 - The Needs attention rows are now one line with a link to Part B's table. This reverses the
   decision of 2026-11-27 to keep the first rows in Part A.
 
+# Amended (2026-12-29)
+
+The rotavirus A record showed record names ("Human rotavirus", "Porcine rotavirus", "Rotavirus
+A") as species; they are hosts and strains of one species. The species figure and its workbook
+sheet now appear only when at least 90% of the genomes carry a binomial species name (user:
+"Apply all three").
+
 # Effect
 
 Checked on the test fixture with three species names: the sign-off stays on 2 A4 pages and no

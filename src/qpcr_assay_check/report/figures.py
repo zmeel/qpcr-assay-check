@@ -171,6 +171,16 @@ def species_counts(result: RunResult, bulges: bool) -> list[tuple[str, charts.Co
 
 
 SPECIES_SHOWN = 5  # the largest species always; others with missed genomes too, up to 10 rows
+BINOMIAL_SHARE = 0.9  # of the genomes, named by a species binomial, for a per-species view
+
+
+def species_are_named(rows: list[tuple[str, charts.Counts]]) -> bool:
+    """Whether the organism names say which species each genome is: a binomial for at least
+    90% of the genomes (rotavirus A, 2026-12-29: names like "Human rotavirus" and "Porcine
+    rotavirus" are hosts and strains of one species, and showed as species of their own)."""
+    total = sum(c.total for _sp, c in rows)
+    named = sum(c.total for sp, c in rows if _BINOMIAL.match(sp))
+    return total > 0 and named >= BINOMIAL_SHARE * total
 
 
 def species_bars(result: RunResult, cfg: Config) -> Markup | None:
@@ -178,7 +188,7 @@ def species_bars(result: RunResult, cfg: Config) -> Markup | None:
     C. fetus and C. concisus are missed). Only when the genomes fall into two species or more;
     the largest species, every species with 10 or more genomes not detected, the rest one bar."""
     rows = species_counts(result, cfg.variants.homopolymer_bulges_detectable)
-    if len(rows) < 2:
+    if len(rows) < 2 or not species_are_named(rows):
         return None
     missed = [r for r in rows[SPECIES_SHOWN:] if r[1].at_risk + r[1].likely_failure >= 10]
     shown = [*rows[:SPECIES_SHOWN], *missed][:10]

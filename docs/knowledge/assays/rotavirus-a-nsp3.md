@@ -44,6 +44,12 @@ ordinary T, and annealing at 60 C. No publication was given.[^assay-file]
   strains (OSU, G11). The rotavirus C RefSeq has 9-15 mismatches per oligo.
 - **Fix:** the user chose a code exclusion. The file's `off_target_exclude` leaves 10913 out
   of the searches; rotavirus C is still searched, NOT 10913.
+- **Settings after run 1** (the user, "Apply all three"):
+  - status by release year;
+  - `max_sites_per_query` 6,000;
+  - at most 4 taxa per BLAST search, because the clinical organism list's hit list was full.
+
+  Report: no species figure, because the record names are not species.
 - **Detection, all years:** 91.1% of 2,354 records detectable, 5.3% at risk, 1.8% likely
   failure. Inclusivity was Incomplete: 95 records collected 2023-2026, 100 needed.
 

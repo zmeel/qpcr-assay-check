@@ -135,3 +135,15 @@ def test_part_a_has_one_font(tmp_path):
     part_a = html[: html.index('<div class="part-b">')]
     assert '<p class="lead">The status marks where' in part_a
     assert "p.lead, ul.decide { font-family: var(--sans); }" in html
+
+
+def test_no_species_view_when_the_names_are_not_species():
+    """Rotavirus A, 2026-12-29: "Human rotavirus", "Porcine rotavirus" and "Rotavirus A" are
+    hosts and strains of one species, and showed as species of their own."""
+    ok = _site("perfect")
+    orgs = [("Human rotavirus", 1081), ("Rotavirus A", 944), ("Porcine rotavirus", 38),
+            ("Rotavirus alphagastroenteritidis", 133)]  # fmt: skip
+    frags = [NS(forward=ok, probe=ok, reverse=ok, count=2196, unassembled=0, organisms=orgs)]
+    assert figures.species_bars(_result(frags), load_config()) is None
+    rows = figures.species_counts(_result(frags), bulges=False)
+    assert not figures.species_are_named(rows)

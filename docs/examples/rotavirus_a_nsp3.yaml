@@ -74,6 +74,13 @@
 #     taxon, these records are not in the inclusivity analysis either.
 #   * Over all years 91.1% of 2,354 records with the region detectable, 5.3% at risk, 1.8%
 #     likely failure; inclusivity Incomplete (95 records collected 2023-2026, 100 needed).
+#   * Also changed after run 1 (the user, "Apply all three"):
+#     - status by release year (inclusivity.status_axis: release): only 95 records collected
+#       in 2023-2026, the laboratory's own config uses collection years;
+#     - the clinical organism list was Incomplete (Frov 5,520 relevant alignments, cap 2,000;
+#       its hit list full at 5,000): max_sites_per_query 6000, and at most 4 taxa per BLAST
+#       search, so each search returns fewer hits. Whether that empties the list enough shows
+#       in the next run.
 #
 # SCOPE OF THE VARIANT ANALYSIS
 #   Rotavirus A has 142,143 Nucleotide records (ESearch, 2026-12-29); the query below narrows
@@ -144,3 +151,10 @@ settings:                        # only what differs from the defaults, for this
     source: blast_partitioned    # segmented RNA virus: every Nucleotide record of segment 7
     nucleotide_query: "1000:1150[SLEN] AND (segment 7[TITL] OR NSP3[TITL])"
     blast_max_records_per_run: 5000   # 4,866 records listed (2026-12-29): one run
+  inclusivity:
+    status_axis: release         # 95 records collected 2023-2026, about 1,400 released (run 1)
+  specificity:
+    max_sites_per_query: 6000    # run 1: Frov 5,520 relevant alignments in the organism list
+  search:
+    max_taxids_per_search: 4     # run 1: Frov's hit list full (5,000) over 11 organisms in one
+                                 # search; smaller searches, as hitlist_size's maximum is unverified

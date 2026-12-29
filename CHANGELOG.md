@@ -91,6 +91,16 @@ a release's, that installation is the release, unchanged, wherever it runs.
   yet.
 
 ### Changed
+- **Species view only when the names are species** (user, 2026-12-29: "Apply all three").
+  - **Rule:** Part A's "Target detection per species" and the workbook sheet "Detection per
+    species" appear only when at least 90% of the genomes carry a binomial species name.
+  - **Why:** the rotavirus A records ("Human rotavirus", "Porcine rotavirus", "Rotavirus A")
+    showed hosts and strains of one species as species of their own.
+- **Rotavirus A file, after its first run:**
+  - status by release year (the laboratory's config uses collection years, which gave only
+    95 records);
+  - `max_sites_per_query` 6,000;
+  - at most 4 taxa per BLAST search, because the organism list's hit list was full.
 - **Sign-off back on two A4 pages** (user, 2026-12-24: "Move both to Part B").
   - **Year figure:** Part A no longer shows target detection per year; Part B keeps both year
     axes.

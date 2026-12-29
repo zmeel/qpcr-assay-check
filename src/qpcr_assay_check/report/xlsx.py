@@ -15,7 +15,7 @@ from ..results import RunResult
 from ..specificity.variants import group_off_target_sites
 from ..variants.exhaustive import channel_verdict, channels_shown
 from ..verdict import STATUS_LABEL
-from .figures import species_counts
+from .figures import species_are_named, species_counts
 from .grouping import (
     amplicon_order,
     fragment_outcome,
@@ -386,7 +386,7 @@ def write_workbook(result: RunResult, path: Path, cfg: Config | None = None) -> 
             None,
         )  # fmt: skip
         per_species = species_counts(result, bulges)
-        if per_species:
+        if per_species and species_are_named(per_species):
             # the numbers of Part A's figure per species (design review, 2026-12-24)
             _sheet(
                 wb,
