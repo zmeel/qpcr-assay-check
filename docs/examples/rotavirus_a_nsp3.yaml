@@ -1,0 +1,126 @@
+# Example assay: rotavirus group A (Rotavirus alphagastroenteritidis), NSP3 gene (segment 7);
+# two forward primers, one reverse primer and one NED probe. Faecal viral RT-PCR.
+#
+# PROVENANCE
+#   Sequences, names, label and quencher supplied by the user on 2026-12-29 from the
+#   laboratory's oligo table: "feces viraal RT-PCR", rotavirus groep A, target NSP3; "assay
+#   van LUMC (ook gebruikt door Radboud en UMCG)"; "genogroep A = ca 90% humane infecties".
+#   Laboratory names Frov, Frov2, Rrov and Prov-TQ-NED; original names 882ROTAs, 884ROTAs,
+#   883ROTAas and 639ROTA-TQ-NED. Label "NED replacement" in the table: NED (the user,
+#   2026-12-29). Quencher BHQ2; no MGB. A base highlighted in the table (the T at probe position
+#   22) is an ordinary T (the user). Annealing 60 C (the user). The table's own Tm values
+#   (Frov 54, Frov2 56, Rrov 59, probe 65 C) are not used: the tool computes its own.
+#   No publication or kit insert was given; the user did not say whether it is part of a
+#   multiplex.
+#
+# RELATION TO A PUBLISHED NSP3 ASSAY (checked 2026-12-29 by web search, NOT against the paper)
+#   Published NSP3 RT-qPCR oligos for rotavirus A are listed with the forward primer
+#   ACCATCTWCACRTRACCCTC (as a 20-mer or longer), reverse GGTCACATAACGCCCCTATAGC and probe
+#   AGTTAAAAGCTAACACTGTCAAA; attribution in the search results varies (e.g. Fumian et al.,
+#   2010), so it is not given here as the source.
+#   * Frov and Frov2 are exactly two of the eight forms of that degenerate 20-mer (checked).
+#   * Rrov is the published reverse primer moved 1 base 3'-ward (bases 4-22 plus one C).
+#   * Prov (33 nt) covers the published 23-mer probe and extends it 10 nt 5'-ward.
+#
+# WHAT WAS CHECKED (2026-12-29, live at NCBI)
+#   * Reference: LC751801.1, human rotavirus A RVA/Human-wt/JPN/NS15-09/2015/G1P[8](Wa),
+#     segment 7 (1,074 nt). The 84-bp amplicon below is positions 988-1071, chosen because
+#     Frov2, Rrov and the probe match it exactly; Frov has 3 mismatches (positions 8, 12, 14).
+#   * Positions in the amplicon: Frov2 1-20; probe 22-54 (sense strand); Rrov site 65-84
+#     (reverse complement). The amplicon lies at the 3' end of segment 7, past the NSP3 coding
+#     sequence: records holding only the CDS do not contain it.
+#   * The same pattern in 40 complete human segment-7 records (NCBI, 2026-12-29): Frov2, Rrov
+#     and the probe exact in nearly all; Frov 3 mismatches, except Leningrad-568 (1995), where
+#     Frov has 1 and Frov2 2. The RefSeq NC_011501.2 (simian SA11) has 5-6 mismatches in both
+#     forward primers, so it is not used as the reference.
+#   * Second reference: QB424006.1, human rotavirus A (China, 2024, G12P[6]), positions
+#     980-1063: the same 84 bp with Frov, Rrov and the probe exact. The two references differ
+#     only at the forward site.
+#   * The two forward primers serve two lineages. Of the 600 newest records of the query below
+#     (2026-12-29): Frov exact in 134, Frov2 exact in 332; 32 had 3 or more mismatches to both.
+#     The full run grades every record.
+#   * Taxonomy: 3432193 Rotavirus alphagastroenteritidis (species); "Rotavirus A" (28875) is a
+#     no-rank node under it. The near-neighbour species and every name in
+#     exclusivity_organisms resolved to exactly one taxon by scientific name.
+#
+# OLIGO DESIGN (QC-only run, 2026-12-29): four review points, no limit crossed
+#   * Frov and Frov2: 4 G/C in the last 5 nt (3' end ...CCCTC).
+#   * Probe: 33 nt, longer than the preferred range.
+#   * Probe Tm 4.8-5.1 C above the mean primer Tm, below the preferred difference. The tool's
+#     Tm values (Frov 61.6, Frov2 61.0, Rrov 62.5, probe 66.9 C) differ from the table's.
+#   These are design remarks; whether they matter is for the laboratory's validation data.
+#
+# TARGET, AND WHY (suggested 2026-12-29, the user's to change)
+#   The whole species, animal strains included: animal-human reassortants infect people, and
+#   NSP3 is a target conserved across rotavirus A.
+#
+# TIER GROUPS, AND WHY (suggested 2026-12-29, the user's to change)
+#   1. Near neighbours (near_neighbour_taxids): the ten other named species of the genus
+#      Rotavirus (taxonomy, 2026-12-29), among them B, C and H, which also infect people. Not the
+#      genus as a whole: it also holds unclassified records ("Human rotavirus",
+#      "Rotavirus Hu/RJ/...") that are probably rotavirus A and would read as off-target.
+#   2. The clinical organism list (exclusivity_organisms): other viruses of a faecal panel, a
+#      related reovirus, and common bacteria of stool.
+#   Human DNA is searched as the default background.
+#
+# SCOPE OF THE VARIANT ANALYSIS
+#   Rotavirus A has 142,143 Nucleotide records (ESearch, 2026-12-29); the query below narrows
+#   that to 4,866 near-complete segment-7/NSP3 records of 1,000-1,150 nt, one run at the record
+#   limit set below. A report covers only those records, not every rotavirus A in existence.
+
+assay_name: Rotavirus A (NSP3)
+forward:                         # two forms of the same site, both in the mix
+  - {name: Frov, sequence: ACCATCTTCACGTAACCCTC}
+  - {name: Frov2, sequence: ACCATCTACACATGACCCTC}
+reverse: {name: Rrov, sequence: CACATAACGCCCCTATAGCC}
+probe:
+  - {name: Prov-TQ-NED, sequence: ATGAGCACAATAGTTAAAAGCTAACACTGTCAA, reporter: NED, quencher: BHQ2}
+template_type: RNA
+target:
+  taxid: 3432193                 # Rotavirus alphagastroenteritidis (rotavirus A), verified
+  gene: NSP3, segment 7
+loci:
+  - name: NSP3 3' region
+    primers: [Frov, Frov2, Rrov]
+    probes: [Prov-TQ-NED]
+    references:                  # one per forward primer (see WHAT WAS CHECKED)
+      - name: RVA-seg7-LC751801  # LC751801.1, 988-1071: the Frov2 lineage
+        sequence: ACCATCTACACATGACCCTCTATGAGCACAATAGTTAAAAGCTAACACTGTCAAAAACCTAAATGGCTATAGGGGCGTTATGTG
+      - name: RVA-seg7-QB424006  # QB424006.1, 980-1063: the Frov lineage
+        sequence: ACCATCTTCACGTAACCCTCTATGAGCACAATAGTTAAAAGCTAACACTGTCAAAAACCTAAATGGCTATAGGGGCGTTATGTG
+    context_accession: LC751801.1
+channels:
+  - {name: Rotavirus A, probes: [Prov-TQ-NED]}   # reporter NED; target 3432193
+near_neighbour_taxids:           # 1. the other named rotavirus species (verified 2026-12-29)
+  - 3432195                      # Rotavirus betagastroenteritidis (rotavirus B)
+  - 3432203                      # Rotavirus tritogastroenteritidis (rotavirus C)
+  - 3432194                      # Rotavirus aspergastroenteritidis (rotavirus H)
+  - 3432196                      # Rotavirus deltagastroenteritidis
+  - 3432197                      # Rotavirus gammagastroenteritidis
+  - 3432198                      # Rotavirus iotagastroenteritidis
+  - 3432199                      # Rotavirus jotagastroenteritidis
+  - 3432200                      # Rotavirus kappagastroenteritidis
+  - 3432201                      # Rotavirus lambdagastroenteritidis
+  - 3432202                      # Rotavirus phigastroenteritidis
+exclusivity_organisms:           # 2. resolved by scientific name, 2026-12-29
+  - Norovirus GI                 # 122928
+  - Norovirus GII                # 122929
+  - Sapovirus                    # 95341, the genus
+  - Mamastrovirus 1              # 1239565, the classic human astroviruses
+  - Human mastadenovirus F       # 130309, adenovirus 40/41
+  - Enterovirus                  # 12059, the genus
+  - Orthoreovirus                # 10882, the genus: a related reovirus found in stool
+  - Salmonella enterica          # 28901
+  - Escherichia coli             # 562
+  - Clostridioides difficile     # 1496
+  - Bacteroides fragilis         # 817
+oligo_source: >-
+  Laboratory oligo table supplied by the user (2026-12-29): an LUMC assay, also used by Radboud
+  and UMCG; not checked against a publication.
+settings:                        # only what differs from the defaults, for this assay
+  reaction:
+    annealing_temp_C: 60         # the user, 2026-12-29
+  variants:
+    source: blast_partitioned    # segmented RNA virus: every Nucleotide record of segment 7
+    nucleotide_query: "1000:1150[SLEN] AND (segment 7[TITL] OR NSP3[TITL])"
+    blast_max_records_per_run: 5000   # 4,866 records listed (2026-12-29): one run

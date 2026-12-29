@@ -4,7 +4,7 @@ title: Current status
 description: Where the project stands - what is released, what is on main, the latest runs, what is next and what waits on the user. Read first in every session.
 tags: [status]
 status: draft
-generated: { by: claude-code/agent, at: 2026-12-24T12:00:00Z }
+generated: { by: claude-code/agent, at: 2026-12-29T12:00:00Z }
 sources:
   - id: changelog
     resource: ../../CHANGELOG.md
@@ -63,6 +63,8 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
 
 # Next, waiting on the user
 
+- **Rotavirus A, NSP3** ([assay](assays/rotavirus-a-nsp3.md)): assay file made 2026-12-29; QC-only
+  run done. **Next:** a full run on the NAS.
 - Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
   step 1 (errors, colour, print) and step A (Part A per species) built.
   - **Second review** ([review](../reviews/2026-12-24-report-design-review-2.md)): points 2,

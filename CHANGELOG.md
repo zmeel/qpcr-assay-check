@@ -54,6 +54,15 @@ a release's, that installation is the release, unchanged, wherever it runs.
     sites, amplicons, detected by the probe), the probe's detections first, at most 5 rows.
   - **Year figure:** Part A's year figure puts the years before the status window into one
     bar.
+- **Example assay: rotavirus A, NSP3** (`docs/examples/rotavirus_a_nsp3.yaml`; the laboratory's
+  oligo table, an LUMC assay, supplied by the user 2026-12-29; not checked against a
+  publication).
+  - **Oligos:** two forward primers, one reverse primer and a NED/BHQ2 probe, 84 bp at the 3'
+    end of segment 7.
+  - **References:** two NCBI references, one per forward primer, each exact for its primer,
+    the reverse primer and the probe.
+  - **Searches:** near neighbours are the ten other named rotavirus species. The variant
+    analysis reads 4,866 segment-7 records in one run.
 - **Example assay: N. gonorrhoeae RPA-LUNAS** (`docs/examples/neisseria_gonorrhoeae_rpa_lunas.yaml`;
   supplied by the user 2026-12-11; not checked against a publication). The oligos are exact in
   the supplied 211-nt reference (based on CP145052.1, WHO_F_2024).

@@ -2,6 +2,7 @@
 
 What each working session did, newest first (the former progress log).
 
+* [Session 2026-12-29: rotavirus A assay file](2026-12-29-01-rotavirus-a-assay.md) - The laboratory's rotavirus A NSP3 RT-PCR (LUMC assay, NED probe) made into an assay file, with two NCBI references, one per forward primer; a QC-only run, no full run yet.
 * [Design review of the report: errors, colour and print](2026-12-24-01-report-design-review.md) - Session log of 2026-12-24.
 * [Locked package versions for the Docker image](2026-12-19-01-locked-image-packages.md) - Session log of 2026-12-19.
 * [N. gonorrhoeae RPA-LUNAS assay file](2026-12-11-01-neisseria-rpa-lunas.md) - Session log of 2026-12-11.
