@@ -15,7 +15,10 @@ This module decides, before anything is planned:
 * a taxon in two tiers: searched once, in the more specific tier (near neighbours, then out of
   scope, then background, then the organism list), and the plan says so;
 * a taxon whose descendants are searched by a more specific tier: searched with ``NOT`` those, so
-  their records are assessed once.
+  their records are assessed once;
+* a taxon containing an entry of the assay's ``off_target_exclude``: searched with ``NOT`` that
+  entry, and the plan names it with its reason. An entry listed as a tier taxon itself is
+  refused; one inside no searched taxon gets a note that it had no effect.
 
 Exact duplicates need no lineage and are removed by the planner even without this check (a dry
 run plans offline); the lineage rules need NCBI Taxonomy and run before a real search.
@@ -91,11 +94,16 @@ def check_tier_taxa(
     names = names or {}
     target = assay.target.taxid
     inside_ok = set(assay.target.excluded_taxids)  # target.taxa: inside the target by design
-    every = sorted({t for ts in taxa.values() for t in ts} | ({target} if target else set()))
+    left_out = {x.taxid: x for x in assay.off_target_exclude}
+    every = sorted(
+        {t for ts in taxa.values() for t in ts} | ({target} if target else set()) | set(left_out)
+    )
     anc = ancestors_of(every) if every else {}
 
     def label(t: int) -> str:
-        return f"{names[t]} ({t})" if t in names else f"taxon {t}"
+        if t in names:
+            return f"{names[t]} ({t})"
+        return f"{left_out[t].name} ({t})" if t in left_out and left_out[t].name else f"taxon {t}"
 
     def lineage(t: int) -> set[int]:
         return anc.get(t, set()) | {t}
@@ -120,6 +128,24 @@ def check_tier_taxa(
                         f"{label(t)} ({tier} tier) contains the target {target}: searched without "
                         "the target's own records (NOT the target)."
                     )
+    used: set[int] = set()
+    for tier in TIER_PRIORITY:
+        for t in out.get(tier, []):
+            for e, x in left_out.items():
+                if t == e:
+                    raise InputError(
+                        f"{label(t)} is in the {tier} tier and in off_target_exclude: remove it "
+                        "from one of them."
+                    )
+                elif t in lineage(e):
+                    used.add(e)
+                    exclude.setdefault(t, []).append(e)
+                    notes.append(
+                        f"{label(t)} ({tier} tier): {label(e)} left out of this search "
+                        f"(off_target_exclude): {x.reason}"
+                    )
+    for e in sorted(set(left_out) - used):
+        notes.append(f"{label(e)} (off_target_exclude) lies inside no searched taxon: no effect.")
     if refused:
         raise InputError(
             "Off-target taxa must lie outside the target: "

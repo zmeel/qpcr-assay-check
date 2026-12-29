@@ -22,7 +22,16 @@ sources:
   - **References:** two, from NCBI records, because the two forward primers serve two
     lineages.
 - **QC-only run:** four design review points, no limit crossed.
-- **Not done:** a full run (the user's, on the NAS).
+- **First run** (20261229T123055Z, NAS on code 0e222cc, not yet rebuilt):
+  - **Near neighbours "Exceeds limit":** 29 rotavirus C amplicons, all on rotavirus A records
+    that NCBI files under rotavirus C as "Porcine rotavirus" (10913).
+  - **Fix:** the user chose "Build code exclusion". New assay field `off_target_exclude`; the
+    rotavirus file leaves 10913 out. Checked with live NCBI lineages: rotavirus C is searched
+    NOT txid10913.
+- **Still open, proposed:**
+  - inclusivity by release year (only 95 records collected 2023-2026);
+  - higher hit limits for the clinical organism list;
+  - no species figure for a single-species virus target.
 
 # Related
 

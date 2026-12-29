@@ -76,6 +76,21 @@ class TargetTaxon(BaseModel):
     reason: str = Field(default="", max_length=300, description="why, shown in the report")
 
 
+class OffTargetExclusion(BaseModel):
+    """A taxon left out of every off-target search, with the reason (rotavirus A, 2026-12-29:
+    NCBI files rotavirus A records named "Porcine rotavirus" (10913) under rotavirus C, so the
+    rotavirus C near-neighbour search found 29 "off-target" amplicons that are the target).
+    A tier taxon that contains it is searched with ``NOT`` it; the report names it and the
+    reason. Its records are not assessed at all: for records filed under the wrong taxon, not
+    to hide a real cross-reaction."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    taxid: int = Field(gt=0, description="NCBI Taxonomy ID (with its descendants)")
+    name: str = Field(default="", max_length=120, description="organism name, for the report")
+    reason: str = Field(min_length=1, max_length=400, description="why, shown in the report")
+
+
 class Target(BaseModel):
     """Intended target of the assay. At least a taxonomy ID or a reference accession is needed."""
 
@@ -413,6 +428,11 @@ class Assay(BaseModel):
     target: Target
     near_neighbour_taxids: list[int] = Field(default_factory=list)
     exclusion_taxids: list[int] = Field(default_factory=list)
+    off_target_exclude: list[OffTargetExclusion] = Field(
+        default_factory=list,
+        description="taxa left out of every off-target search, each with a reason shown in "
+        "the report (for records NCBI files under the wrong taxon)",
+    )
     exclusivity_organisms: list[str] = Field(
         default_factory=list,
         description="This assay's own exclusivity panel (organism names, resolved to taxonomy "

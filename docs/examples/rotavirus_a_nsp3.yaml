@@ -63,6 +63,18 @@
 #      related reovirus, and common bacteria of stool.
 #   Human DNA is searched as the default background.
 #
+# FIRST RUN (20261229T123055Z, code 0e222cc) AND WHAT CHANGED
+#   * Near neighbours "Exceeds limit": 29 amplicons on records named "Porcine rotavirus", all
+#     detected by the probe. NCBI files that name (taxid 10913, 1,212 records) under rotavirus
+#     C, yet the records are rotavirus A: EU169871.1 and KF500226.1 match Frov2, Rrov and the
+#     probe with 0-1 mismatches, and the node holds known rotavirus A strains (OSU, G11).
+#     The rotavirus C RefSeq NC_007543.1 has 9-15 mismatches per oligo. The user chose to
+#     leave 10913 out of the off-target searches (off_target_exclude), keeping the 2,323
+#     records filed directly under "Rotavirus C" in the search. Being outside the target
+#     taxon, these records are not in the inclusivity analysis either.
+#   * Over all years 91.1% of 2,354 records with the region detectable, 5.3% at risk, 1.8%
+#     likely failure; inclusivity Incomplete (95 records collected 2023-2026, 100 needed).
+#
 # SCOPE OF THE VARIANT ANALYSIS
 #   Rotavirus A has 142,143 Nucleotide records (ESearch, 2026-12-29); the query below narrows
 #   that to 4,866 near-complete segment-7/NSP3 records of 1,000-1,150 nt, one run at the record
@@ -102,6 +114,14 @@ near_neighbour_taxids:           # 1. the other named rotavirus species (verifie
   - 3432200                      # Rotavirus kappagastroenteritidis
   - 3432201                      # Rotavirus lambdagastroenteritidis
   - 3432202                      # Rotavirus phigastroenteritidis
+off_target_exclude:              # records NCBI files under the wrong taxon (see FIRST RUN)
+  - taxid: 10913
+    name: Porcine rotavirus
+    reason: >-
+      NCBI files the organism name "Porcine rotavirus" (1,212 records) under rotavirus C, but it
+      holds rotavirus A strains (e.g. OSU, G11); the probe detected 29 such records as rotavirus
+      C amplicons in the first run, while the RefSeq of rotavirus C (NC_007543.1) has 9-15
+      mismatches per oligo. Checked 2026-12-29.
 exclusivity_organisms:           # 2. resolved by scientific name, 2026-12-29
   - Norovirus GI                 # 122928
   - Norovirus GII                # 122929

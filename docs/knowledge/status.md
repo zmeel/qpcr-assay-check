@@ -64,7 +64,11 @@ CHANGELOG.md.[^changelog] Newest: the Docker image installs locked package versi
 # Next, waiting on the user
 
 - **Rotavirus A, NSP3** ([assay](assays/rotavirus-a-nsp3.md)): assay file made 2026-12-29; QC-only
-  run done. **Next:** a full run on the NAS.
+  run done. First run 2026-12-29: the near-neighbour alarm was rotavirus A records filed under
+  rotavirus C; left out with the new `off_target_exclude`.
+  - **Next:** rerun after `git pull` and `scripts/build_gui.sh`.
+  - **Proposed:** status by release year; higher hit limits for the clinical organism list; no
+    species figure for a single-species virus target.
 - Report design review (2026-12-24, [review](../reviews/2026-12-24-report-design-review.md)):
   step 1 (errors, colour, print) and step A (Part A per species) built.
   - **Second review** ([review](../reviews/2026-12-24-report-design-review-2.md)): points 2,

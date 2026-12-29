@@ -69,6 +69,42 @@ def test_descendants_searched_by_a_more_specific_tier_are_left_out_of_a_wider_se
     assert checked.exclude == {GENUS: sorted([TARGET, SIBLING])}
 
 
+MISFILED = 700  # below SIBLING: records NCBI files under the sibling that are the target
+
+
+def test_an_off_target_exclusion_is_left_out_of_the_tier_that_contains_it():
+    """Rotavirus A, 2026-12-29: "Porcine rotavirus" (10913), rotavirus A records filed under
+    rotavirus C, gave 29 false off-target amplicons."""
+    reason = "rotavirus A records filed under rotavirus C"
+    assay = make_assay(
+        near_neighbour_taxids=[SIBLING],
+        off_target_exclude=[{"taxid": MISFILED, "name": "Porcine rotavirus", "reason": reason}],
+    )
+
+    def parents(ts):
+        return {
+            t: {t, *({SIBLING, GENUS, 1} if t == MISFILED else PARENTS.get(t, {1}))} for t in ts
+        }
+
+    checked = check_tier_taxa(assay, {"near_neighbours": [SIBLING]}, parents)
+    assert checked.exclude == {SIBLING: [MISFILED]}
+    assert any(f"Porcine rotavirus ({MISFILED}) left out of this search" in n and reason in n
+               for n in checked.notes)  # fmt: skip
+    plan = plan_searches(assay, load_config(), exclusivity_taxids=[], tier_taxa=checked)
+    (near,) = [ps for ps in plan.searches if ps.tier == "near_neighbours"]
+    assert near.entrez_query == f"(txid{SIBLING}[ORGN] NOT (txid{MISFILED}[ORGN]))"
+    # listed as a tier taxon too: refused; inside no searched taxon: a note, no effect
+    with pytest.raises(InputError, match="off_target_exclude"):
+        check_tier_taxa(assay, {"near_neighbours": [MISFILED]}, parents)
+    alone = check_tier_taxa(assay, {"background": [HUMAN]}, parents)
+    assert any("no effect" in n for n in alone.notes) and alone.exclude == {}
+
+
+def test_an_off_target_exclusion_needs_a_reason():
+    with pytest.raises(ValueError):
+        make_assay(off_target_exclude=[{"taxid": MISFILED}])
+
+
 def test_a_tier_is_split_into_balanced_searches():
     assert [len(c) for c in _chunks(list(range(23)), 20)] == [12, 11]
     assert [len(c) for c in _chunks(list(range(40)), 20)] == [20, 20]

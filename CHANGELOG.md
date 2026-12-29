@@ -46,6 +46,15 @@ a release's, that installation is the release, unchanged, wherever it runs.
   and "… could not be downloaded" (Campylobacter spp., 2026-12-09: "66535 of 166584").
 
 ### Added
+- **`off_target_exclude` in the assay file** (user, 2026-12-29: "Build code exclusion").
+  - **What it does:** lists taxa left out of every off-target search, each with a reason. A
+    tier taxon that contains one is searched with `NOT` it, and the tier notes name it with
+    its reason.
+  - **Safeguards:** a taxon listed both here and in a tier is refused. One inside no searched
+    taxon gets a "no effect" note.
+  - **Why:** for records NCBI files under the wrong taxon. In the rotavirus A run, "Porcine
+    rotavirus" (10913), filed under rotavirus C, held rotavirus A records and gave 29 false
+    off-target amplicons. The rotavirus A file now leaves it out.
 - **Part A per species** (design review, 2026-12-24, step A; decision
   `docs/knowledge/decisions/2026-12-24-part-a-per-species.md`).
   - **Detection per species:** one bar per species for every genome with the whole region,

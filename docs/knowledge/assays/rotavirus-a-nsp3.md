@@ -1,7 +1,7 @@
 ---
 type: Assay
 title: Rotavirus A, NSP3 (LUMC assay, NED)
-description: The laboratory's faecal rotavirus A RT-PCR - two forward primers (two forms of a published degenerate NSP3 primer), one reverse primer and a 33-nt NED/BHQ2 probe at the 3' end of segment 7, 84 bp; supplied by the user from the laboratory's oligo table, no live run yet.
+description: The laboratory's faecal rotavirus A RT-PCR - two forward primers (two forms of a published degenerate NSP3 primer), one reverse primer and a 33-nt NED/BHQ2 probe at the 3' end of segment 7, 84 bp; supplied by the user from the laboratory's oligo table, first run 2026-12-29.
 resource: ../../examples/rotavirus_a_nsp3.yaml
 tags: [assay, example, RNA, virus]
 status: draft
@@ -35,5 +35,16 @@ ordinary T, and annealing at 60 C. No publication was given.[^assay-file]
   under it). Near neighbours: the ten other named rotavirus species.
 - **Oligo design (QC-only run):** four review points, no limit crossed: GC-rich 3' ends of
   both forward primers, a 33-nt probe, probe Tm 4.8-5.1 C above the primers.
+
+# First run (2026-12-29) and the exclusion
+
+- **Off-target, false alarm:** 29 rotavirus C amplicons, all detected by the probe, were on
+  records named "Porcine rotavirus" (10913). NCBI files that name under rotavirus C, but its
+  records are rotavirus A: 0-1 mismatches to Frov2, Rrov and the probe, and known rotavirus A
+  strains (OSU, G11). The rotavirus C RefSeq has 9-15 mismatches per oligo.
+- **Fix:** the user chose a code exclusion. The file's `off_target_exclude` leaves 10913 out
+  of the searches; rotavirus C is still searched, NOT 10913.
+- **Detection, all years:** 91.1% of 2,354 records detectable, 5.3% at risk, 1.8% likely
+  failure. Inclusivity was Incomplete: 95 records collected 2023-2026, 100 needed.
 
 [^assay-file]: docs/examples/rotavirus_a_nsp3.yaml (provenance and checks in its header)

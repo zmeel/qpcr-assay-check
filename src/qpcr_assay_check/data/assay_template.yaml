@@ -56,6 +56,9 @@ settings:                                  # only what differs from the defaults
 ## near_neighbour_taxids: [..], exclusion_taxids: [..]  close relatives (taxonomy IDs) searched
 ## together as the off-target "near neighbours" tier. exclusivity_organisms: empty = the global
 ## starter list (settings organisms). The assay's own target is always left out.
+## off_target_exclude: [{taxid: .., name: .., reason: ..}]  taxa left out of every off-target
+## search (a tier taxon containing one is searched NOT it), each named in the report with its
+## reason. Only for records NCBI files under the wrong taxon, never to hide a real cross-reaction.
 #
 ## Loci and channels (optional; without them the whole mix is one region, and each reporter one
 ## channel with the target above). Write them when probes are read for DIFFERENT targets, or
